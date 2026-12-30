@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+.agents/skills/huashu-design/node_modules/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Secrets & local env
+.env
+.env.local
+
+# OS / Editor
+.DS_Store
+Thumbs.db
