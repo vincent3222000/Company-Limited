@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, initial-scale=1.0">
+<title>香港公司董事袍金與薪俸稅規劃速查（免稅額、扣除項目與利得稅雙軌配合）</title>
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --ink: #0B2545;
+    --ink-soft: #2E4A66;
+    --line: #C7D1DE;
+    --accent: #B83524;
+    --accent-bg: #FCF1EF;
+    --green: #0F6444;
+    --green-bg: #EBF6F1;
+    --tint: #F3F6FA;
+    --sans: "Noto Sans CJK HK", "Noto Sans CJK TC", "PingFang HK", "Microsoft JhengHei", sans-serif;
+    --serif: "Noto Serif CJK HK", "Noto Serif CJK TC", serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 36px;
+    line-height: 1.48;
+    -webkit-font-smoothing: antialiased;
+  }
+  .canvas {
+    width: 1080px;
+    padding: 64px 60px 56px;
+    background: var(--bg);
+  }
+
+  /* Nav Bar */
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 18px;
+    margin-bottom: 24px;
+    border-bottom: 2px solid var(--line);
+    font-size: 28px;
+    font-weight: 700;
+  }
+  nav a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  nav a:hover {
+    color: var(--accent);
+  }
+  .nav-tag {
+    color: var(--accent);
+  }
+
+  /* Masthead */
+  .masthead {
+    border-top: 10px solid var(--ink);
+    border-bottom: 4px solid var(--ink);
+    padding: 28px 0 36px;
+    margin-bottom: 44px;
+  }
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    margin-bottom: 20px;
+  }
+  .meta-tag { color: var(--accent); }
+  h1 {
+    font-family: var(--serif);
+    font-size: 76px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-bottom: 22px;
+  }
+  .lead {
+    font-size: 36px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+  .lead strong { color: var(--ink); }
+
+  /* KPI Strip */
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 3px solid var(--ink);
+    border-bottom: 3px solid var(--ink);
+    margin-bottom: 58px;
+    background: var(--tint);
+  }
+  .kpi-cell {
+    padding: 30px 18px;
+    text-align: center;
+    border-right: 2px solid var(--line);
+  }
+  .kpi-cell:last-child { border-right: none; }
+  .kpi-num {
+    font-family: var(--serif);
+    font-size: 58px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.08;
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi-num.accent { color: var(--accent); }
+  .kpi-num.green { color: var(--green); }
+  .kpi-label {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    margin-top: 10px;
+  }
+
+  /* Sections */
+  section { margin-bottom: 64px; }
+  .sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 4px solid var(--ink);
+    padding-bottom: 14px;
+    margin-bottom: 30px;
+    gap: 16px;
+  }
+  h2 {
+    font-family: var(--serif);
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+  .sec-kicker {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  /* Chart Cards */
+  .chart-card {
+    background: var(--tint);
+    border: 2px solid var(--line);
+    padding: 36px 32px 30px;
+    margin-bottom: 32px;
+  }
+  .chart-title {
+    font-family: var(--serif);
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .chart-sub {
+    font-size: 28px;
+    color: var(--ink-soft);
+    margin-bottom: 24px;
+  }
+
+  /* Data Table */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 28px 0;
+    font-size: 32px;
+  }
+  .data-table th, .data-table td {
+    padding: 20px 22px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+  .data-table th {
+    background: var(--ink);
+    color: #FFFFFF;
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 30px;
+  }
+  .data-table td.num, .data-table th.num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .data-table tr.highlight {
+    background: var(--accent-bg);
+  }
+  .data-table tr.highlight-green {
+    background: var(--green-bg);
+  }
+
+  /* Callout boxes */
+  .callout-rule {
+    background: var(--accent-bg);
+    border-left: 8px solid var(--accent);
+    padding: 24px 28px;
+    font-size: 34px;
+    line-height: 1.5;
+    margin: 28px 0;
+  }
+  .callout-green {
+    background: var(--green-bg);
+    border-left: 8px solid var(--green);
+    padding: 24px 28px;
+    font-size: 34px;
+    line-height: 1.5;
+    margin: 28px 0;
+  }
+  .callout-navy {
+    background: var(--tint);
+    border-left: 8px solid var(--ink);
+    padding: 24px 28px;
+    font-size: 34px;
+    line-height: 1.5;
+    margin: 28px 0;
+  }
+
+  /* Note Block */
+  .note-block {
+    background: #FFFFFF;
+    border: 2px solid var(--line);
+    padding: 26px 28px;
+    margin-bottom: 20px;
+  }
+  .note-title {
+    font-family: var(--serif);
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .note-text {
+    font-size: 32px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+
+  /* Grid of cards */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin: 24px 0;
+  }
+  .grid-card {
+    background: var(--tint);
+    border: 2px solid var(--line);
+    padding: 26px 24px;
+  }
+  .grid-card-head {
+    font-family: var(--serif);
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .grid-card-badge {
+    font-size: 26px;
+    font-weight: 700;
+    padding: 4px 10px;
+    background: var(--accent);
+    color: #FFF;
+  }
+  .grid-card-badge.green {
+    background: var(--green);
+  }
+  .grid-card-badge.navy {
+    background: var(--ink);
+  }
+  .grid-card-text {
+    font-size: 30px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+
+  /* Footer */
+  footer {
+    border-top: 4px solid var(--ink);
+    padding-top: 30px;
+    margin-top: 60px;
+    font-size: 30px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+  footer a {
+    color: var(--ink);
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+
+  <!-- Nav Bar -->
+  <nav>
+    <a href="../index.html">← 返回指南目錄</a>
+    <span class="nav-tag">指南 #05</span>
+  </nav>
+
+  <!-- Masthead -->
+  <header class="masthead">
+    <div class="meta-row">
+      <span>分類：<strong>稅務與審計</strong></span>
+      <span>對象：<strong>香港公司老闆、董事、股東</strong></span>
+      <span class="meta-tag">核實日期：2026-12-31</span>
+    </div>
+    <h1>香港公司董事袍金與薪俸稅規劃速查</h1>
+    <p class="lead">
+      香港有限公司賺到利潤，老闆應以<strong>「董事袍金／薪金」</strong>出糧，定係直接<strong>「分派股息」</strong>？兩者稅率如何雙軌互通？本文以官方稅例拆解<strong> 8.25% 利得稅與薪俸稅累進階梯</strong>嘅套利臨界點，配合<strong> HK$1,000,000 純利實測精算</strong>與五大合規防坑指南。
+    </p>
+  </header>
+
+  <!-- KPI Strip -->
+  <div class="kpi-strip">
+    <div class="kpi-cell">
+      <div class="kpi-num green">$150,000</div>
+      <div class="kpi-label">免稅甜蜜區（年薪）<br>個人薪俸稅 $0・公司慳利得稅</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-num accent">8.25% 臨界線</div>
+      <div class="kpi-label">實額逾 $10 萬轉交 10%<br>超越臨界點轉派股息更平</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-num green">HK$59,140</div>
+      <div class="kpi-label">百萬盈利混合配置<br>相比全額出薪省稅實額</div>
+    </div>
+  </div>
+
+  <!-- Section 1: Three Income Extraction Routes -->
+  <section>
+    <div class="sec-head">
+      <h2>一、老闆提取公司利潤三大合法通道對比</h2>
+      <span class="sec-kicker">路徑對照</span>
+    </div>
+
+    <p style="font-size:34px;color:var(--ink-soft);margin-bottom:20px;">
+      有限公司具有獨立法人地位，老闆即使持有 100% 股權，亦<strong>絕對唔可以直接將公司公款轉入私人戶口作個人開支</strong>。從公司獲取現金回報，主要有以下三種稅務與法律性質迥異嘅途徑：
+    </p>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width:23%;">通道類別</th>
+          <th style="width:23%;">公司利得稅開支扣除</th>
+          <th style="width:27%;">個人稅務負擔</th>
+          <th style="width:27%;">強積金（MPF）與合規要求</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>董事袍金<br>(Director's Fee)</strong></td>
+          <td style="color:var(--green);font-weight:700;">可 100% 稅務扣除<br>（減輕公司利得稅）</td>
+          <td>個人繳納<strong>薪俸稅</strong><br>（來源地跟隨公司註冊及管轄地，全額課稅）</td>
+          <td>純董事<strong>毋須供 MPF</strong>；<br>須有股東大會/董事會決議批准，申報 IR56B。</td>
+        </tr>
+        <tr>
+          <td><strong>董事僱員薪金<br>(Executive Salary)</strong></td>
+          <td style="color:var(--green);font-weight:700;">可 100% 稅務扣除<br>（屬正常營運人工開支）</td>
+          <td>個人繳納<strong>薪俸稅</strong><br>（累進稅率 2%–17% 或兩級制標準稅率 15%/16%）</td>
+          <td>屬受僱人士，<strong>必須強制供 MPF</strong>（上限 $18,000/年）；須有僱傭合約及出糧紀錄。</td>
+        </tr>
+        <tr class="highlight-green">
+          <td><strong>股東股息分派<br>(Dividends)</strong></td>
+          <td style="color:var(--accent);font-weight:700;">不可在公司扣除<br>（須先繳納利得稅後之盈餘分派）</td>
+          <td style="color:var(--green);font-weight:700;"><strong>個人 0% 稅率！</strong><br>（香港不徵收股息稅及預扣稅）</td>
+          <td><strong>毋須供 MPF</strong>；<br>必須符合《公司條例》第 297 條「可分派利潤」規定。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout-navy">
+      <strong>核心思維：</strong>董事袍金／薪金與股息並非對立，而係<strong>「互補套利工具」</strong>。善用個人免稅額與前段低稅階（2%、6%），先以袍金扣減公司利得稅；當個人邊際稅率攀升至 10% 或 17% 時，將剩餘利潤保留在公司繳納 8.25% 利得稅後再派發免稅股息，即能實現稅負最小化！
+    </div>
+  </section>
+
+  <!-- Section 2: SVG Chart 1 - Tax Arbitrage & Threshold -->
+  <section>
+    <div class="sec-head">
+      <h2>二、利得稅 8.25% vs 薪俸稅累進階梯：套利臨界點</h2>
+      <span class="sec-kicker">稅率全景（示意）</span>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-title">香港利得稅兩級制 vs 薪俸稅邊際稅率對比圖</div>
+      <div class="chart-sub">標示：香港有限公司首 200 萬利潤 8.25% 基準線與薪俸稅各階梯差價</div>
+
+      <!-- SVG Chart 1: Tax Rate Comparison (overflow-free) -->
+      <svg viewBox="0 0 960 520" width="100%" height="auto" style="display:block;overflow:hidden;">
+        <rect x="0" y="0" width="960" height="520" fill="#FFFFFF" rx="4"/>
+
+        <!-- Axes -->
+        <line x1="88" y1="420" x2="928" y2="420" stroke="#0B2545" stroke-width="3"/>
+        <line x1="88" y1="420" x2="88" y2="90" stroke="#0B2545" stroke-width="3"/>
+
+        <!-- Horizontal Grid Lines (0% = 420, 1% = 18px) -->
+        <line x1="88" y1="384" x2="928" y2="384" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <line x1="88" y1="312" x2="928" y2="312" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <line x1="88" y1="240" x2="928" y2="240" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <line x1="88" y1="168" x2="928" y2="168" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <line x1="88" y1="114" x2="928" y2="114" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+        <!-- Y Axis Labels -->
+        <text x="74" y="428" font-size="24" font-family="'Noto Sans CJK HK', sans-serif" font-weight="700" fill="#2E4A66" text-anchor="end">0%</text>
+        <text x="74" y="392" font-size="24" font-family="'Noto Sans CJK HK', sans-serif" font-weight="700" fill="#2E4A66" text-anchor="end">2%</text>
+        <text x="74" y="320" font-size="24" font-family="'Noto Sans CJK HK', sans-serif" font-weight="700" fill="#2E4A66" text-anchor="end">6%</text>
+        <text x="74" y="248" font-size="24" font-family="'Noto Sans CJK HK', sans-serif" font-weight="700" fill="#2E4A66" text-anchor="end">10%</text>
+        <text x="74" y="176" font-size="24" font-family="'Noto Sans CJK HK', sans-serif" font-weight="700" fill="#2E4A66" text-anchor="end">14%</text>
+        <text x="74" y="122" font-size="24" font-family="'Noto Sans CJK HK', sans-serif" font-weight="700" fill="#2E4A66" text-anchor="end">17%</text>
+
+        <!-- Corporate Profits Tax 8.25% Line (y = 420 - 8.25*18 = 271.5) -->
+        <line x1="88" y1="271.5" x2="928" y2="271.5" stroke="#0B2545" stroke-width="4"/>
+        <rect x="610" y="282" width="310" height="44" fill="#0B2545" rx="6"/>
+        <text x="765" y="313" font-size="24" font-family="'Noto Sans CJK HK', sans-serif" font-weight="700" fill="#FFFFFF" text-anchor="middle">公司利得稅率 8.25% 基準線</text>
+
+        <!-- Top Legend Badges (generous width) -->
+        <rect x="88" y="20" width="430" height="48" fill="#EBF6F1" stroke="#0F6444" stroke-width="2" rx="6"/>
+        <text x="303" y="53" font-size="24" font-family="'Noto Sans CJK HK', sans-serif" font-weight="700" fill="#0F6444" text-anchor="middle">綠區：出袍金更平（慳 2.25%–8.25%）</text>
+
+        <rect x="536" y="20" width="392" height="48" fill="#FCF1EF" stroke="#B83524" stroke-width="2" rx="6"/>
+        <text x="732" y="53" font-size="24" font-family="'Noto Sans CJK HK', sans-serif" font-weight="700" fill="#B83524" text-anchor="middle">紅區：轉派股息更平（免 10%–17%）</text>
+
+        <!-- Bars: 6 brackets -->
+        <!-- 1: Allowance 0% -->
+        <rect x="108" y="410" width="112" height="10" fill="#0F6444" rx="2"/>
+        <text x="164" y="396" font-size="24" font-family="'Noto Sans CJK HK', sans-serif" font-weight="700" fill="#0F6444" text-anchor="middle">0% 免稅</text>
+        <text x="164" y="458" font-size="24" font-family="'Noto Sans CJK HK', sans-serif" font-weight="700" fill="#2E4A66" text-anchor="middle">首 $15 萬</text>
+        <text x="164" y="488" font-size="20" font-family="'Noto Sans CJK HK', sans-serif" fill="#5C728A" text-anchor="middle">免稅額+MPF</text>
+
+        <!-- 2: 2% -->
+        <rect x="242" y="384" width="112" height="36" fill="#0F6444" rx="2"/>
+        <text x="298" y="370" font-size="24" font-family="'Noto Sans CJK HK', sans-serif" font-weight="700" fill="#0F6444" text-anchor="middle">2%</text>
+        <text x="298" y="458" font-size="24" font-family="'Noto Sans CJK HK', sans-serif" font-weight="700" fill="#2E4A66" text-anchor="middle">次 $5 萬</text>
+        <text x="298" y="488" font-size="20" font-family="'Noto Sans CJK HK', sans-serif" fill="#5C728A" text-anchor="middle">慳 6.25%</text>
+
+        <!-- 3: 6% -->
+        <rect x="376" y="312" width="112" height="108" fill="#0F6444" rx="2"/>
+        <text x="432" y="298" font-size="24" font-family="'Noto Sans CJK HK', sans-serif" font-weight="700" fill="#0F6444" text-anchor="middle">6%</text>
+        <text x="432" y="458" font-size="24" font-family="'Noto Sans CJK HK', sans-serif" font-weight="700" fill="#2E4A66" text-anchor="middle">次 $5 萬</text>
+        <text x="432" y="488" font-size="20" font-family="'Noto Sans CJK HK', sans-serif" fill="#5C728A" text-anchor="middle">慳 2.25%</text>
+
+        <!-- Dashed Breakeven Line -->
+        <line x1="506" y1="90" x2="506" y2="420" stroke="#B83524" stroke-width="3" stroke-dasharray="8 6"/>
+        <rect x="396" y="88" width="220" height="40" fill="#FFFFFF" stroke="#B83524" stroke-width="2" rx="6"/>
+        <text x="506" y="116" font-size="22" font-family="'Noto Sans CJK HK', sans-serif" font-weight="700" fill="#B83524" text-anchor="middle">臨界點：$25 萬</text>
+
+        <!-- 4: 10% -->
+        <rect x="524" y="240" width="112" height="180" fill="#B83524" rx="2"/>
+        <text x="580" y="226" font-size="24" font-family="'Noto Sans CJK HK', sans-serif" font-weight="700" fill="#B83524" text-anchor="middle">10%</text>
+        <text x="580" y="458" font-size="24" font-family="'Noto Sans CJK HK', sans-serif" font-weight="700" fill="#2E4A66" text-anchor="middle">次 $5 萬</text>
+
+        <!-- 5: 14% -->
+        <rect x="658" y="168" width="112" height="252" fill="#B83524" rx="2"/>
+        <text x="714" y="154" font-size="24" font-family="'Noto Sans CJK HK', sans-serif" font-weight="700" fill="#B83524" text-anchor="middle">14%</text>
+        <text x="714" y="458" font-size="24" font-family="'Noto Sans CJK HK', sans-serif" font-weight="700" fill="#2E4A66" text-anchor="middle">次 $5 萬</text>
+
+        <!-- 6: 17% -->
+        <rect x="792" y="114" width="112" height="306" fill="#B83524" rx="2"/>
+        <text x="848" y="100" font-size="24" font-family="'Noto Sans CJK HK', sans-serif" font-weight="700" fill="#B83524" text-anchor="middle">17%</text>
+        <text x="848" y="458" font-size="24" font-family="'Noto Sans CJK HK', sans-serif" font-weight="700" fill="#2E4A66" text-anchor="middle">其後餘額</text>
+      </svg>
+    </div>
+
+    <div class="note-block">
+      <div class="note-title">圖解洞察：點解 HK$25 萬係黃金分水嶺？</div>
+      <div class="note-text">
+        以單身董事無其他免稅額為例：<strong>基本免稅額 $132,000 + MPF 供款 $18,000 = $150,000</strong>。<br>
+        1. 入息首 $150,000 薪俸稅為 $0，但可為公司抵扣利得稅，直接<strong>淨慳 8.25%（HK$12,375）</strong>！<br>
+        2. 入息第 150,001 至 200,000 元，薪俸稅僅 2%，相比公司 8.25% 利得稅<strong>多慳 6.25%（HK$3,125）</strong>！<br>
+        3. 入息第 200,001 至 250,000 元，薪俸稅為 6%，相比公司 8.25% 利得稅<strong>多慳 2.25%（HK$1,125）</strong>！<br>
+        4. 當入息超過 $250,000，薪俸稅跳升至 <strong>10%、14%、17%</strong>，稅率正式高於公司利得稅的 <strong>8.25%</strong>。此時若繼續出糧，每出 $100 就要倒貼更多個人稅！應該將利潤留在公司繳交 8.25% 利得稅後，再全額免稅派發股息！
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: SVG Chart 2 - Decision Tree & Fund Flow -->
+  <section>
+    <div class="sec-head">
+      <h2>三、公司利潤提取「最佳稅務路徑決策樹」</h2>
+      <span class="sec-kicker">決策流程（示意）</span>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-title">香港中小企利潤分配分流決策架構</div>
+      <div class="chart-sub">由公司產生稅前利潤至合規進入老闆私人戶口之完整路徑</div>
+
+      <!-- SVG Chart 2: Decision Tree (overflow-free) -->
+      <svg viewBox="0 0 960 560" width="100%" height="auto" style="display:block;overflow:hidden;">
+        <rect x="0" y="0" width="960" height="560" fill="#FFFFFF" rx="4"/>
+
+        <!-- Root Step 1 -->
+        <rect x="280" y="24" width="400" height="72" fill="#0B2545" rx="8"/>
+        <text x="480" y="70" font-size="30" font-family="'Noto Serif CJK HK', serif" font-weight="700" fill="#FFFFFF" text-anchor="middle">公司年度稅前利潤</text>
+
+        <!-- Arrow Down -->
+        <line x1="480" y1="96" x2="480" y2="136" stroke="#0B2545" stroke-width="3"/>
+        <polygon points="480,144 471,128 489,128" fill="#0B2545"/>
+
+        <!-- Step 2 -->
+        <rect x="130" y="144" width="700" height="84" fill="#EBF6F1" stroke="#0F6444" stroke-width="3" rx="8"/>
+        <text x="480" y="180" font-size="28" font-family="'Noto Sans CJK HK', sans-serif" font-weight="700" fill="#0F6444" text-anchor="middle">步驟一：填滿個人免稅額與扣除額</text>
+        <text x="480" y="212" font-size="24" font-family="'Noto Sans CJK HK', sans-serif" fill="#2E4A66" text-anchor="middle">基本免稅額 $13.2萬 + MPF／租金／父母等扣除</text>
+
+        <!-- Arrow Down -->
+        <line x1="480" y1="228" x2="480" y2="268" stroke="#0B2545" stroke-width="3"/>
+        <polygon points="480,276 471,260 489,260" fill="#0B2545"/>
+
+        <!-- Step 3 -->
+        <rect x="130" y="276" width="700" height="84" fill="#EBF6F1" stroke="#0F6444" stroke-width="3" rx="8"/>
+        <text x="480" y="312" font-size="28" font-family="'Noto Sans CJK HK', sans-serif" font-weight="700" fill="#0F6444" text-anchor="middle">步驟二：填滿 2% 與 6% 低稅階</text>
+        <text x="480" y="344" font-size="24" font-family="'Noto Sans CJK HK', sans-serif" fill="#2E4A66" text-anchor="middle">首 $10 萬實額稅僅 $4,000（遠低於 8.25%）</text>
+
+        <!-- Decision Split Arrows -->
+        <line x1="330" y1="360" x2="245" y2="404" stroke="#0B2545" stroke-width="3"/>
+        <polygon points="240,408 256,406 247,393" fill="#0B2545"/>
+
+        <line x1="630" y1="360" x2="715" y2="404" stroke="#0B2545" stroke-width="3"/>
+        <polygon points="720,408 713,393 704,406" fill="#0B2545"/>
+
+        <!-- Branch A: Left (Safe Path) -->
+        <rect x="30" y="408" width="435" height="128" fill="#F3F6FA" stroke="#0B2545" stroke-width="2.5" rx="8"/>
+        <text x="247" y="446" font-size="26" font-family="'Noto Serif CJK HK', serif" font-weight="700" fill="#0B2545" text-anchor="middle">步驟三：剩餘利潤派免稅股息</text>
+        <text x="247" y="482" font-size="24" font-family="'Noto Sans CJK HK', sans-serif" fill="#0F6444" font-weight="700" text-anchor="middle">公司繳 8.25% → 個人 0% 股息</text>
+        <text x="247" y="514" font-size="22" font-family="'Noto Sans CJK HK', sans-serif" fill="#2E4A66" text-anchor="middle">避開 10% / 14% / 17% 高稅階</text>
+
+        <!-- Branch B: Right (Danger Path) -->
+        <rect x="495" y="408" width="435" height="128" fill="#FCF1EF" stroke="#B83524" stroke-width="2.5" rx="8"/>
+        <text x="712" y="446" font-size="26" font-family="'Noto Serif CJK HK', serif" font-weight="700" fill="#B83524" text-anchor="middle">嚴禁踩雷：無決議私提公款</text>
+        <text x="712" y="482" font-size="24" font-family="'Noto Sans CJK HK', sans-serif" fill="#B83524" font-weight="700" text-anchor="middle">淪為「董事欠款 (Loan)」</text>
+        <text x="712" y="514" font-size="22" font-family="'Noto Sans CJK HK', sans-serif" fill="#2E4A66" text-anchor="middle">長期掛帳或遭稅局質疑重罰</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Section 4: HK$1,000,000 Case Study -->
+  <section>
+    <div class="sec-head">
+      <h2>四、真實案例試算：年賺 HK$100 萬的三種提取方案</h2>
+      <span class="sec-kicker">精算對比</span>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-title">HK$1,000,000 純利實得現金 vs 總稅負對比圖（示意）</div>
+      <div class="chart-sub">橫向堆疊比例：深藍＝公司利得稅、朱紅＝個人薪俸稅、綠色＝老闆實質淨落袋</div>
+      <svg viewBox="0 0 960 280" width="100%" height="auto" style="display:block;overflow:hidden;">
+        <rect x="0" y="0" width="960" height="280" fill="#FFFFFF" rx="4"/>
+
+        <!-- Bar A: Total Tax 126,500 (12.65%) = 91px, Take Home 873,500 = 629px (scale: 720px = $1,000,000) -->
+        <text x="20" y="58" font-size="24" font-family="'Noto Sans CJK HK', sans-serif" font-weight="700" fill="#0B2545">方案 A：全數出薪</text>
+        <rect x="210" y="28" width="91" height="44" fill="#B83524"/>
+        <rect x="301" y="28" width="629" height="44" fill="#0F6444"/>
+        <text x="615" y="58" font-size="24" font-family="'Noto Sans CJK HK', sans-serif" font-weight="700" fill="#FFFFFF" text-anchor="middle">淨落袋 HK$873,500（交稅 12.65%）</text>
+
+        <!-- Bar B: Corp Tax 82,500 (8.25%) = 59px, Take Home 917,500 = 661px -->
+        <text x="20" y="138" font-size="24" font-family="'Noto Sans CJK HK', sans-serif" font-weight="700" fill="#0B2545">方案 B：全額派息</text>
+        <rect x="210" y="108" width="59" height="44" fill="#0B2545"/>
+        <rect x="269" y="108" width="661" height="44" fill="#0F6444"/>
+        <text x="600" y="138" font-size="24" font-family="'Noto Sans CJK HK', sans-serif" font-weight="700" fill="#FFFFFF" text-anchor="middle">淨落袋 HK$917,500（交稅 8.25%）</text>
+
+        <!-- Bar C: Corp Tax 63,360 = 46px, Personal 4,000 = 3px, Take Home 932,640 = 671px -->
+        <text x="20" y="218" font-size="24" font-family="'Noto Sans CJK HK', sans-serif" font-weight="700" fill="#0F6444">方案 C：黃金混合</text>
+        <rect x="210" y="188" width="46" height="44" fill="#0B2545"/>
+        <rect x="256" y="188" width="4" height="44" fill="#B83524"/>
+        <rect x="260" y="188" width="670" height="44" fill="#0F6444"/>
+        <text x="595" y="218" font-size="24" font-family="'Noto Sans CJK HK', sans-serif" font-weight="700" fill="#FFFFFF" text-anchor="middle">淨落袋 HK$932,640（交稅僅 6.74% ★最佳）</text>
+
+        <!-- Legend -->
+        <rect x="210" y="248" width="20" height="20" fill="#0B2545"/>
+        <text x="238" y="266" font-size="20" font-family="'Noto Sans CJK HK', sans-serif" fill="#2E4A66">公司利得稅</text>
+        <rect x="380" y="248" width="20" height="20" fill="#B83524"/>
+        <text x="408" y="266" font-size="20" font-family="'Noto Sans CJK HK', sans-serif" fill="#2E4A66">個人薪俸稅</text>
+        <rect x="550" y="248" width="20" height="20" fill="#0F6444"/>
+        <text x="578" y="266" font-size="20" font-family="'Noto Sans CJK HK', sans-serif" fill="#2E4A66">老闆實質淨落袋</text>
+      </svg>
+    </div>
+
+    <p style="font-size:34px;color:var(--ink-soft);margin-bottom:20px;">
+      <strong>背景設定：</strong>陳老闆獨資經營一家香港貿易有限公司，全年經營利潤（未計董事薪酬前）為 <strong>HK$1,000,000</strong>。陳老闆為單身人士，享有基本免稅額 HK$132,000，比較以下三種不同利潤提取策略嘅稅務負擔：
+    </p>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>方案比較項目</th>
+          <th class="num">方案 A：全數出薪金</th>
+          <th class="num">方案 B：全額保留派息</th>
+          <th class="num" style="background:#0F6444;">方案 C：黃金混合配置</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>董事袍金／薪金發放額</strong></td>
+          <td class="num">HK$1,000,000</td>
+          <td class="num">HK$0</td>
+          <td class="num" style="font-weight:700;color:#0F6444;">HK$232,000</td>
+        </tr>
+        <tr>
+          <td><strong>公司應評稅利潤</strong></td>
+          <td class="num">HK$0</td>
+          <td class="num">HK$1,000,000</td>
+          <td class="num">HK$768,000</td>
+        </tr>
+        <tr>
+          <td><strong>公司利得稅（首200萬8.25%）</strong></td>
+          <td class="num">HK$0</td>
+          <td class="num">HK$82,500</td>
+          <td class="num">HK$63,360</td>
+        </tr>
+        <tr>
+          <td><strong>個人應課稅入息實額（扣除免稅額）</strong></td>
+          <td class="num">HK$850,000</td>
+          <td class="num">HK$0</td>
+          <td class="num">HK$100,000</td>
+        </tr>
+        <tr>
+          <td><strong>個人薪俸稅額</strong></td>
+          <td class="num" style="color:#B83524;font-weight:700;">HK$126,500</td>
+          <td class="num">HK$0</td>
+          <td class="num" style="color:#0F6444;font-weight:700;">HK$4,000</td>
+        </tr>
+        <tr>
+          <td><strong>股東獲派免稅股息</strong></td>
+          <td class="num">HK$0</td>
+          <td class="num">HK$917,500</td>
+          <td class="num">HK$704,640</td>
+        </tr>
+        <tr class="highlight">
+          <td><strong>全案總稅款（公司＋個人）</strong></td>
+          <td class="num" style="color:#B83524;font-weight:700;">HK$126,500</td>
+          <td class="num">HK$82,500</td>
+          <td class="num" style="color:#0F6444;font-size:36px;font-weight:700;">HK$67,360</td>
+        </tr>
+        <tr class="highlight-green">
+          <td><strong>老闆實質淨落袋現金</strong></td>
+          <td class="num">HK$873,500</td>
+          <td class="num">HK$917,500</td>
+          <td class="num" style="color:#0F6444;font-size:36px;font-weight:700;">HK$932,640</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout-green">
+      <strong>實算結論：</strong><br>
+      • <strong>方案 A 踩坑最深：</strong>以為多出糧可把公司利潤打到 $0 避利得稅，點知個人薪俸稅最高達 17%，總共交稅 HK$126,500！<br>
+      • <strong>方案 B 表現中規中矩：</strong>完全不出糧，全部留作公司利潤派息，交 8.25% 利得稅 HK$82,500，比方案 A 慳 HK$44,000。<br>
+      • <strong>方案 C 最具效益：</strong>出袍金 HK$232,000（剛好用盡 $132,000 基本免稅額 + $100,000 的 2%/6% 低稅階，個人稅僅 $4,000），剩餘 $768,000 利潤在公司交 8.25% 利得稅後派息。<strong>總稅款僅 HK$67,360，比方案 A 足足慳返 HK$59,140，比方案 B 亦多慳 HK$15,140！</strong>
+    </div>
+  </section>
+
+  <!-- Section 5: Allowances and Deductions Quick Reference -->
+  <section>
+    <div class="sec-head">
+      <h2>五、董事個人薪俸稅必備免稅額與扣除額清單</h2>
+      <span class="sec-kicker">申報備忘</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="grid-card">
+        <div class="grid-card-head">
+          <span>常見個人免稅額項目</span>
+          <span class="grid-card-badge navy">法定免稅額</span>
+        </div>
+        <div class="grid-card-text">
+          • <strong>基本免稅額：</strong>HK$132,000（無須申請自動享有；2026/27 預算案建議調升至 HK$145,000）<br>
+          • <strong>已婚人士免稅額：</strong>HK$264,000（夫妻合併或單方全職照料家庭）<br>
+          • <strong>子女免稅額：</strong>每名 HK$130,000（出生年度額外加 HK$130,000，首年共 HK$260,000）<br>
+          • <strong>供養父母/祖父母免稅額：</strong>滿 60 歲每名 HK$50,000（全年同住額外加 $50,000）
+        </div>
+      </div>
+
+      <div class="grid-card">
+        <div class="grid-card-head">
+          <span>可扣除稅務開支項目</span>
+          <span class="grid-card-badge green">上限扣除額</span>
+        </div>
+        <div class="grid-card-text">
+          • <strong>強積金（MPF）強制性供款：</strong>最高 HK$18,000/年<br>
+          • <strong>住宅租金扣除：</strong>最高 HK$100,000/年（合資格住宅合約租約印花）<br>
+          • <strong>居所貸款利息：</strong>最高 HK$100,000/年（最長可扣除 20 個課稅年度）<br>
+          • <strong>自願醫保（VHIS）保費：</strong>每名受保人最高 HK$8,000（不設受保人數上限）<br>
+          • <strong>延期年金（QDAP）及 TVC：</strong>合計最高扣除 HK$60,000/年
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: 5 Major Traps and Pitfalls -->
+  <section>
+    <div class="sec-head">
+      <h2>六、老闆必睇：董事袍金規劃 5 大常見踩坑與法律紅線</h2>
+      <span class="sec-kicker">風險防範</span>
+    </div>
+
+    <div class="note-block">
+      <div class="note-title">一、誤以為海外董事「人在外地」袍金就可以免稅</div>
+      <div class="note-text">
+        根據稅務局釋義及執行指引第 10 號（DIPN 10），<strong>董事屬於公司的法定「公職（Office）」</strong>，其職位所在地取決於公司的中央管理及控制地。只要香港公司的控制權在香港，<strong>不論該董事是否香港居民、是否在海外開會、是否從未踏足香港，其董事袍金一律全數視為源自香港，必須全額繳納薪俸稅</strong>，不能以「海外服務」為由申請離岸豁免！
+      </div>
+    </div>
+
+    <div class="note-block">
+      <div class="note-title">二、無會議決議直接轉帳，淪為違法「董事欠款」</div>
+      <div class="note-text">
+        根據《公司條例》（第622章）及標準章程細則，<strong>董事袍金必須經由股東大會（AGM）或董事會合法決議通過</strong>。若老闆直接私自將公司款項提走而未有決議及出糧紀錄，審計師會將其列為<strong>「董事貸款（Director's Current Account）」</strong>。根據《公司條例》第 500 條，私人公司向董事提供貸款須受嚴格限制及股東批准；若長期未還且無商業利息，稅局更會質疑為隱瞞分紅或變相逃稅。
+      </div>
+    </div>
+
+    <div class="note-block">
+      <div class="note-title">三、公司漏報僱主報稅表（IR56B），招致傳票及罰款</div>
+      <div class="note-text">
+        公司每年 4 月收到稅務局發出的<strong>僱主報稅表（BIR56A / IR56B）</strong>時，即使發放的董事袍金金額低於個人免稅額（例如 $132,000），<strong>公司亦必須如實填報申報</strong>。漏報或逾期申報屬違法行為，稅局可按第 80(1) 條提出檢控，每項罪行最高罰款 HK$10,000。
+      </div>
+    </div>
+
+    <div class="note-block">
+      <div class="note-title">四、虛構不合理高額薪金避利得稅，遭稅局依反避稅條款剔除</div>
+      <div class="note-text">
+        有老闆在年結前夕突擊開出數百萬元董事袍金，企圖將公司利得稅降為零。若董事無實質業務貢獻、薪酬與市場水平嚴重脫節，稅局有權依<strong>《稅務條例》第 16(1) 條（非真正為產生利潤而招致）及第 61/61A 條（反避稅條款）</strong>，直接否決該筆開支的稅務扣除，同時仍向收取袍金的個人徵收薪俸稅，造成<strong>雙重課稅</strong>慘劇！
+      </div>
+    </div>
+
+    <div class="note-block">
+      <div class="note-title">五、混淆「純董事」與「執行董事」的強積金（MPF）責任</div>
+      <div class="note-text">
+        <strong>純非執行董事（收取董事袍金，無僱傭合約）：</strong>不屬於《強制性公積金計劃條例》下的「僱員」，公司與董事均<strong>無強制性供款責任</strong>。<br>
+        <strong>執行董事（兼任總裁、經理，簽署僱傭合約領取薪金）：</strong>法律上具有僱員身分，<strong>公司必須在受僱 60 日內安排參加強積金計劃</strong>並按月供款（僱主 5% + 僱員 5%），否則積金局將徵收 5% 附加費並追究刑事責任。
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Statutory Timeline & Compliance Checklist -->
+  <section>
+    <div class="sec-head">
+      <h2>七、董事薪酬年度合規落地時程表</h2>
+      <span class="sec-kicker">時間表</span>
+    </div>
+
+    <div class="callout-rule">
+      <strong>每年合規落實四部曲：</strong>
+      <ol style="margin-top:12px;margin-left:36px;line-height:1.6;">
+        <li><strong>年結前（約 2-3 月）：</strong>檢視公司預計全年盈利，召開董事會／股東會通過「董事袍金決議案」，確定發放金額並完成入帳。</li>
+        <li><strong>每年 4 月底前：</strong>公司完成填妥僱主報稅表 <strong>BIR56A 及 IR56B</strong>，列明每名董事的袍金及僱員薪金，並向稅局交付（電子或紙本）。</li>
+        <li><strong>每年 5-6 月：</strong>董事個人收到個別人士報稅表 <strong>BIR60</strong>，核對第 4 部（薪俸稅）金額須與公司 IR56B 完全一致，並填報各項免稅額及扣除。</li>
+        <li><strong>法定保留 7 年：</strong>所有出糧銀行轉帳憑證、股東大會決議案紀錄、僱主報稅表副本，依法必須<strong>保留至少 7 年</strong>備查。</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p><strong>資料核實與官方來源（2026-12-31）：</strong></p>
+    <p>1. 香港稅務局《稅務條例》（第112章）薪俸稅稅率、免稅額及扣除規定（<a href="https://www.ird.gov.hk" target="_blank" rel="noopener">ird.gov.hk</a>）</p>
+    <p>2. 香港稅務局《稅務釋義及執行指引》第 10 號（DIPN 10）：董事公職所在地與入息來源地判定原則</p>
+    <p>3. 香港公司註冊處《公司條例》（第622章）第 297 條（可分派利潤規則）及第 500 條（董事貸款限制）（<a href="https://www.cr.gov.hk" target="_blank" rel="noopener">cr.gov.hk</a>）</p>
+    <p>4. 香港強制性公積金計劃管理局（MPFA）僱員與公職人員強積金供款須知（<a href="https://www.mpfa.org.hk" target="_blank" rel="noopener">mpfa.org.hk</a>）</p>
+    <p style="margin-top:14px;font-size:28px;color:#2E4A66;">免責聲明：本資訊圖專為香港有限公司實務學習編製，並非法律、審計或稅務專業意見。各公司利潤提取比例、稅務豁免及關聯交易申報因個別具體情況而異，建議諮詢香港執業會計師（CPA）或稅務顧問。</p>
+  </footer>
+
+</div>
+</body>
+</html>

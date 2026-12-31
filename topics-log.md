@@ -14,6 +14,7 @@
 | 02 | 成立香港有限公司全流程速查 | 註冊與架構 | `topics/02-hk-company-incorporation.html` | 2026-12-31 |
 | 03 | 更改公司資料申報速查（轉董事、改地址、改名、轉股） | 合規與申報 | `topics/03-hk-company-particulars-change.html` | 2026-12-31 |
 | 04 | 法定審計（Audit）全流程速查：審計意見類型、常見調帳與合規防坑 | 稅務與審計 | `topics/04-hk-statutory-audit.html` | 2026-12-31 |
+| 05 | 香港公司董事袍金與薪俸稅規劃速查（免稅額、扣除項目與利得稅雙軌配合） | 稅務與審計 | `topics/05-hk-director-fee-salaries-tax.html` | 2026-12-31 |
 
 ## 建議主題庫（Remaining Backlog）
 
@@ -28,9 +29,8 @@
 - 公司秘書（Company Secretary）法定角色與必備法定冊籍
 - 休止活動公司（Dormant Company）申請條件、利弊與保留成本
 
-### 稅務與審計（剩餘 5 題）
+### 稅務與審計（剩餘 4 題）
 - 離岸利潤豁免（Offshore Claim）條件、實務證據清單與風險
-- 薪俸稅與董事袍金規劃（免稅額、扣除項目、與利得稅配合）
 - 僱主報稅表（IR56B / IR56E / IR56F / IR56G）申報時間同常見錯誤
 - 印花稅（Stamp Duty）：轉股、租約同買賣物業稅率速查
 - 報稅延期（Block Extension）安排同唔同結帳日（3月31日 / 12月31日）影響
