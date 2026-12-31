@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>香港有限公司實務指南｜Hong Kong Limited Company Hub</title>
+<meta name="description" content="專為香港創業老闆與中小企而設嘅繁體廣東話有限公司實務圖解指南，涵蓋註冊、合規、稅務、銀行、MPF 及結束業務，每篇均以官方資料核實。">
+<style>
+  :root {
+    --bg: #F6F8FB;
+    --surface: #FFFFFF;
+    --navy: #0B2545;
+    --navy-deep: #071A31;
+    --navy-soft: #1B3B63;
+    --ink: #0B2545;
+    --ink-soft: #3D556F;
+    --muted: #5C728A;
+    --line: #DCE3EC;
+    --line-strong: #0B2545;
+    --accent: #B83524;
+    --accent-soft: #FCF0EE;
+    --green: #0F6444;
+    --green-soft: #E9F5EF;
+    --tint: #F1F5F9;
+    --shadow: 0 12px 32px rgba(11, 37, 69, 0.06);
+    --shadow-hover: 0 18px 42px rgba(11, 37, 69, 0.12);
+    --sans: "Noto Sans CJK HK", "Noto Sans CJK TC", "PingFang HK", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    --serif: "Noto Serif CJK HK", "Noto Serif CJK TC", Georgia, serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ===== Hero ===== */
+  .hero {
+    background-color: var(--navy);
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 48px 48px;
+    color: #FFFFFF;
+    border-bottom: 5px solid var(--accent);
+    padding: 56px 0 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+
+  .brand-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #C7D7EA;
+  }
+
+  .brand-dot {
+    width: 10px;
+    height: 10px;
+    background: var(--accent);
+    display: inline-block;
+  }
+
+  .schedule-badge {
+    font-size: 13px;
+    font-weight: 600;
+    color: #DDF3E8;
+    border: 1px solid rgba(141, 229, 193, 0.35);
+    background: rgba(15, 100, 68, 0.32);
+    padding: 6px 14px;
+    border-radius: 999px;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.85fr);
+    gap: 36px;
+    align-items: end;
+  }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 700;
+    line-height: 1.14;
+    letter-spacing: -0.01em;
+    margin-bottom: 16px;
+    color: #FFFFFF;
+  }
+
+  .hero-sub {
+    font-size: 18px;
+    line-height: 1.65;
+    color: #D2DFEE;
+    max-width: 620px;
+    margin-bottom: 28px;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--accent);
+    color: #FFFFFF;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 13px 24px;
+    border-radius: 4px;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+  .btn-primary:hover {
+    background: #9E2B1C;
+    transform: translateY(-1px);
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #E2ECF7;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 12px 20px;
+    border: 1.5px solid rgba(255, 255, 255, 0.32);
+    border-radius: 4px;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.6);
+  }
+
+  /* Hero Stats Panel */
+  .stats-panel {
+    background: rgba(7, 26, 49, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 6px;
+    padding: 22px 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    backdrop-filter: blur(6px);
+  }
+
+  .stat-cell {
+    border-left: 2px solid rgba(255, 255, 255, 0.18);
+    padding-left: 14px;
+  }
+  .stat-cell:first-child,
+  .stat-cell:nth-child(3) {
+    border-left: 3px solid var(--accent);
+  }
+
+  .stat-val {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: #FFFFFF;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat-val.small {
+    font-family: var(--sans);
+    font-size: 18px;
+    line-height: 1.3;
+    padding-top: 4px;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #A9BFD8;
+    margin-top: 6px;
+    letter-spacing: 0.03em;
+  }
+
+  /* ===== Main Content ===== */
+  main {
+    flex: 1;
+    padding: 40px 0 64px;
+  }
+
+  /* Curriculum Rotation Strip */
+  .section-block {
+    margin-bottom: 36px;
+  }
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .section-hint {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .cat-matrix {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .cat-tile {
+    background: var(--surface);
+    border: 1.5px solid var(--line);
+    border-radius: 6px;
+    padding: 14px 14px 12px;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    color: inherit;
+    transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    position: relative;
+  }
+
+  .cat-tile:hover {
+    border-color: var(--navy);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+  }
+
+  .cat-tile.active {
+    border-color: var(--navy);
+    background: var(--navy);
+    color: #FFFFFF;
+  }
+
+  .cat-tile.is-next {
+    border-color: var(--accent);
+  }
+
+  .cat-step-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+
+  .cat-step {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .cat-tile.active .cat-step { color: #B7CCE4; }
+
+  .next-tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 2px 6px;
+    border-radius: 3px;
+  }
+  .cat-tile.active .next-tag {
+    background: var(--accent);
+    color: #FFFFFF;
+  }
+
+  .cat-name {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 10px;
+    min-height: 38px;
+  }
+
+  .cat-bar-track {
+    width: 100%;
+    height: 5px;
+    background: var(--tint);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 6px;
+  }
+  .cat-tile.active .cat-bar-track {
+    background: rgba(255, 255, 255, 0.22);
+  }
+
+  .cat-bar-fill {
+    height: 100%;
+    background: var(--green);
+    border-radius: 999px;
+    transition: width 0.3s ease;
+  }
+  .cat-tile.active .cat-bar-fill {
+    background: #8DE5C1;
+  }
+
+  .cat-meta {
+    font-size: 12px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .cat-tile.active .cat-meta { color: #CFE0F2; }
+
+  /* Controls Toolbar */
+  .toolbar {
+    background: var(--surface);
+    border: 1.5px solid var(--line);
+    border-radius: 6px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+  }
+
+  .toolbar-top {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .search-wrap {
+    flex: 1;
+    min-width: 240px;
+    position: relative;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 11px 14px 11px 40px;
+    border: 1.5px solid var(--line);
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--ink);
+    background: var(--bg);
+    outline: none;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .search-input:focus {
+    border-color: var(--navy);
+    background: #FFFFFF;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 17px;
+    height: 17px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+
+  .sort-group {
+    display: inline-flex;
+    border: 1.5px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .sort-btn {
+    border: none;
+    background: #FFFFFF;
+    color: var(--ink-soft);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 9px 14px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .sort-btn + .sort-btn {
+    border-left: 1.5px solid var(--line);
+  }
+  .sort-btn.active {
+    background: var(--navy);
+    color: #FFFFFF;
+  }
+
+  .pill-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .filter-pill {
+    border: 1.5px solid var(--line);
+    background: #FFFFFF;
+    color: var(--ink-soft);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .filter-pill:hover {
+    border-color: var(--navy);
+    color: var(--navy);
+  }
+  .filter-pill.active {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #FFFFFF;
+  }
+
+  .result-count {
+    margin-left: auto;
+    font-size: 13px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Card Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1.5px solid var(--line);
+    border-top: 4px solid var(--navy);
+    border-radius: 6px;
+    padding: 24px 22px 20px;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--navy);
+  }
+
+  .card.is-latest {
+    border-top-color: var(--accent);
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .card-num {
+    font-family: var(--serif);
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .card-badges {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .badge-latest {
+    font-size: 11px;
+    font-weight: 700;
+    color: #FFFFFF;
+    background: var(--accent);
+    padding: 3px 8px;
+    border-radius: 3px;
+  }
+
+  .badge-cat {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+    background: var(--tint);
+    border: 1px solid var(--line);
+    padding: 3px 9px;
+    border-radius: 3px;
+  }
+
+  .card-title {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+
+  .card-summary {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+    flex: 1;
+  }
+
+  .card-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+
+  .tag-chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--bg);
+    padding: 2px 8px;
+    border-radius: 3px;
+  }
+
+  .card-foot {
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .read-link {
+    font-weight: 700;
+    color: var(--navy);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: gap 0.15s ease, color 0.15s ease;
+  }
+  .card:hover .read-link {
+    color: var(--accent);
+    gap: 8px;
+  }
+
+  /* Empty State */
+  .empty-state {
+    grid-column: 1 / -1;
+    background: var(--surface);
+    border: 1.5px dashed var(--line);
+    border-radius: 6px;
+    padding: 48px 24px;
+    text-align: center;
+    color: var(--ink-soft);
+  }
+  .empty-state strong {
+    display: block;
+    font-size: 18px;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  /* Footer */
+  footer {
+    background: var(--surface);
+    border-top: 3px solid var(--navy);
+    padding: 28px 0;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  .footer-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  footer strong { color: var(--ink); }
+
+  @media (max-width: 1024px) {
+    .cat-matrix { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 760px) {
+    .hero { padding: 40px 0 36px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 24px; }
+    .cat-matrix { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid { grid-template-columns: 1fr; }
+    .result-count { width: 100%; margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="container">
+    <div class="hero-top">
+      <div class="brand-kicker">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>HONG KONG LIMITED COMPANY HUB</span>
+      </div>
+      <div class="schedule-badge" id="schedule-badge">逢星期一至五 08:00–18:00（HKT）更新</div>
+    </div>
+
+    <div class="hero-grid">
+      <div>
+        <h1>香港有限公司<br>實務指南總目錄</h1>
+        <p class="hero-sub">專為香港創業老闆與中小企而設嘅繁體廣東話圖解系列。每次自動按 6 大分類輪換並隨機選取新題目，絕不重複，所有收費與稅率均以官方資料核實。</p>
+        <div class="hero-actions">
+          <a class="btn-primary" id="latest-cta" href="topics/02-hk-company-incorporation.html">
+            閱讀最新指南
+            <span aria-hidden="true">→</span>
+          </a>
+          <a class="btn-ghost" href="#catalog">瀏覽所有主題</a>
+        </div>
+      </div>
+
+      <div class="stats-panel" aria-label="指南統計">
+        <div class="stat-cell">
+          <div class="stat-val" id="stat-total">--</div>
+          <div class="stat-label">已發佈圖解篇數</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-val" id="stat-cats">--</div>
+          <div class="stat-label">已涵蓋分類</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-val small" id="stat-next">--</div>
+          <div class="stat-label">下一站輪換分類</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-val small" id="stat-updated">--</div>
+          <div class="stat-label">最近更新日期</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+
+    <!-- 6-Category Round-Robin Progress -->
+    <section class="section-block" aria-label="六大分類輪換進度">
+      <div class="section-header">
+        <h2 class="section-title">6 大分類輪換進度</h2>
+        <span class="section-hint">按步驟順序輪換，每次喺該分類隨機抽 1 題；撳分類可直接篩選</span>
+      </div>
+      <div class="cat-matrix" id="cat-matrix"></div>
+    </section>
+
+    <!-- Catalog & Filters -->
+    <section id="catalog" aria-label="指南目錄">
+      <div class="toolbar">
+        <div class="toolbar-top">
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" id="search-input" class="search-input" placeholder="搜尋主題、關鍵字（例：利得稅、NNC1、BR、公司秘書）…" aria-label="搜尋指南">
+          </div>
+          <div class="sort-group" role="group" aria-label="排序方式">
+            <button type="button" class="sort-btn active" data-sort="newest">最新優先</button>
+            <button type="button" class="sort-btn" data-sort="id">編號順序</button>
+          </div>
+        </div>
+        <div class="pill-row" id="filter-pills"></div>
+      </div>
+
+      <div class="grid" id="topic-grid"></div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="container footer-grid">
+    <div>
+      <strong>資料來源與免責聲明：</strong>內容依據香港政府一站通（GovHK）、稅務局（IRD）、公司註冊處（CR）、積金局（MPFA）及勞工處等官方公開資料核實。僅供學習參考，正式報稅、審計及法律程序建議交由香港執業會計師、持牌公司秘書或律師確認。
+    </div>
+    <div>
+      由 <strong>Company-Limited</strong> 自動化學習系統維護
+    </div>
+  </div>
+</footer>
+
+<script src="topics-data.js"></script>
+<script>
+(function () {
+  const state = {
+    data: window.HK_TOPICS_DATA || { categories: [], topics: [], backlogCounts: {}, rotationState: { lastCategoryIndex: 0 } },
+    category: "ALL",
+    query: "",
+    sort: "newest"
+  };
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function render() {
+    const data = state.data;
+    const categories = data.categories || [];
+    const topics = data.topics || [];
+    const backlogCounts = data.backlogCounts || {};
+    const lastIdx = (data.rotationState && typeof data.rotationState.lastCategoryIndex === "number")
+      ? data.rotationState.lastCategoryIndex : 0;
+    const nextCat = categories.length ? categories[(lastIdx + 1) % categories.length] : "—";
+
+    const sortedByNewest = [...topics].sort((a, b) => Number(b.id) - Number(a.id));
+    const latestTopic = sortedByNewest[0];
+
+    // Hero stats & CTA
+    const coveredCats = new Set(topics.map(t => t.category)).size;
+    document.getElementById("stat-total").textContent = topics.length;
+    document.getElementById("stat-cats").textContent = `${coveredCats} / ${categories.length}`;
+    document.getElementById("stat-next").textContent = nextCat;
+    document.getElementById("stat-updated").textContent = latestTopic ? latestTopic.date : "—";
+    if (data.scheduleNote) {
+      document.getElementById("schedule-badge").textContent = data.scheduleNote;
+    }
+    if (latestTopic) {
+      const cta = document.getElementById("latest-cta");
+      cta.href = latestTopic.path;
+      cta.innerHTML = `閱讀最新 #${escapeHtml(latestTopic.id)}<span aria-hidden="true">→</span>`;
+      cta.title = latestTopic.title;
+    }
+
+    // Category Matrix
+    const matrix = document.getElementById("cat-matrix");
+    matrix.innerHTML = categories.map((cat, idx) => {
+      const done = topics.filter(t => t.category === cat).length;
+      const rem = typeof backlogCounts[cat] === "number" ? backlogCounts[cat] : 0;
+      const total = Math.max(done + rem, 1);
+      const pct = Math.min(100, Math.round((done / total) * 100));
+      const isActive = state.category === cat;
+      const isNext = cat === nextCat;
+      return `
+        <button type="button" class="cat-tile ${isActive ? "active" : ""} ${isNext ? "is-next" : ""}" data-cat="${escapeHtml(cat)}">
+          <div class="cat-step-row">
+            <span class="cat-step">0${idx + 1}</span>
+            ${isNext ? '<span class="next-tag">下一站</span>' : ""}
+          </div>
+          <div class="cat-name">${escapeHtml(cat)}</div>
+          <div class="cat-bar-track"><div class="cat-bar-fill" style="width:${pct}%"></div></div>
+          <div class="cat-meta">已完成 ${done} 篇 · 待選 ${rem}</div>
+        </button>
+      `;
+    }).join("");
+
+    matrix.querySelectorAll(".cat-tile").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const cat = btn.getAttribute("data-cat");
+        state.category = (state.category === cat) ? "ALL" : cat;
+        render();
+        document.getElementById("catalog").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    // Filter pills
+    const pillsEl = document.getElementById("filter-pills");
+    const q = state.query.trim().toLowerCase();
+    const filtered = topics.filter(t => {
+      const matchCat = state.category === "ALL" || t.category === state.category;
+      if (!matchCat) return false;
+      if (!q) return true;
+      const hay = [t.id, t.title, t.category, t.summary, ...(t.tags || [])].join(" ").toLowerCase();
+      return hay.includes(q);
+    });
+
+    const ordered = [...filtered].sort((a, b) =>
+      state.sort === "newest" ? Number(b.id) - Number(a.id) : Number(a.id) - Number(b.id)
+    );
+
+    const allPills = ["ALL", ...categories];
+    pillsEl.innerHTML = allPills.map(cat => {
+      const label = cat === "ALL" ? `全部（${topics.length}）` : cat;
+      const active = state.category === cat ? "active" : "";
+      return `<button type="button" class="filter-pill ${active}" data-pill="${escapeHtml(cat)}">${escapeHtml(label)}</button>`;
+    }).join("") + `<span class="result-count">顯示 ${ordered.length} / ${topics.length} 篇</span>`;
+
+    pillsEl.querySelectorAll(".filter-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.category = btn.getAttribute("data-pill");
+        render();
+      });
+    });
+
+    // Card Grid
+    const grid = document.getElementById("topic-grid");
+    if (!ordered.length) {
+      grid.innerHTML = `
+        <div class="empty-state">
+          <strong>搵唔到符合條件嘅指南</strong>
+          <span>試吓清空搜尋字詞或者切換去「全部」分類。</span>
+        </div>`;
+      return;
+    }
+
+    const latestId = latestTopic ? latestTopic.id : null;
+    grid.innerHTML = ordered.map(t => {
+      const isLatest = t.id === latestId;
+      const tagsHtml = (t.tags || []).slice(0, 4).map(tag => `<span class="tag-chip">#${escapeHtml(tag)}</span>`).join("");
+      return `
+        <a class="card ${isLatest ? "is-latest" : ""}" href="${escapeHtml(t.path)}">
+          <div class="card-top">
+            <span class="card-num">${escapeHtml(t.id)}</span>
+            <div class="card-badges">
+              ${isLatest ? '<span class="badge-latest">最新</span>' : ""}
+              <span class="badge-cat">${escapeHtml(t.category)}</span>
+            </div>
+          </div>
+          <h3 class="card-title">${escapeHtml(t.title)}</h3>
+          <p class="card-summary">${escapeHtml(t.summary)}</p>
+          <div class="card-tags">${tagsHtml}</div>
+          <div class="card-foot">
+            <span>${escapeHtml(t.date)} · ${escapeHtml(t.readTime || "4 分鐘")}</span>
+            <span class="read-link">閱讀指南 <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      `;
+    }).join("");
+  }
+
+  document.getElementById("search-input").addEventListener("input", e => {
+    state.query = e.target.value;
+    render();
+  });
+
+  document.querySelectorAll(".sort-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.sort = btn.getAttribute("data-sort");
+      document.querySelectorAll(".sort-btn").forEach(b => b.classList.toggle("active", b === btn));
+      render();
+    });
+  });
+
+  // Render immediately from topics-data.js (works offline & via file://)
+  render();
+
+  // When served over HTTP(S) (e.g. GitHub Pages), refresh from topics.json if available
+  if (location.protocol === "http:" || location.protocol === "https:") {
+    fetch("topics.json", { cache: "no-store" })
+      .then(res => res.ok ? res.json() : null)
+      .then(json => {
+        if (!json || !Array.isArray(json.topics)) return;
+        const backlogCounts = {};
+        (json.categories || []).forEach(cat => {
+          backlogCounts[cat] = (json.backlog && json.backlog[cat]) ? json.backlog[cat].length : 0;
+        });
+        state.data = {
+          siteTitle: json.siteTitle,
+          siteSubtitle: json.siteSubtitle,
+          scheduleNote: json.scheduleNote,
+          categories: json.categories,
+          rotationState: json.rotationState,
+          topics: json.topics,
+          backlogCounts
+        };
+        render();
+      })
+      .catch(() => { /* keep embedded topics-data.js fallback */ });
+  }
+})();
+</script>
+</body>
+</html>

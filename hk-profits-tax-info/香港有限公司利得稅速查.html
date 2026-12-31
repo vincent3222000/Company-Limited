@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, initial-scale=1.0">
+<title>香港有限公司利得稅速查（2025/26 課稅年度）</title>
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --ink: #0B2545;
+    --ink-soft: #2E4A66;
+    --line: #C7D1DE;
+    --accent: #B83524;
+    --accent-bg: #FCF1EF;
+    --green: #0F6444;
+    --green-bg: #EBF6F1;
+    --tint: #F3F6FA;
+    --sans: "Noto Sans CJK HK", "Noto Sans CJK TC", "PingFang HK", "Microsoft JhengHei", sans-serif;
+    --serif: "Noto Serif CJK HK", "Noto Serif CJK TC", serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 36px;
+    line-height: 1.48;
+    -webkit-font-smoothing: antialiased;
+  }
+  .canvas {
+    width: 1080px;
+    padding: 64px 60px 56px;
+    background: var(--bg);
+  }
+
+  /* Masthead */
+  .masthead {
+    border-top: 10px solid var(--ink);
+    border-bottom: 4px solid var(--ink);
+    padding: 28px 0 36px;
+    margin-bottom: 44px;
+  }
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    margin-bottom: 20px;
+  }
+  .meta-tag {
+    color: var(--accent);
+    letter-spacing: 0.02em;
+  }
+  h1 {
+    font-family: var(--serif);
+    font-size: 84px;
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-bottom: 22px;
+  }
+  .lead {
+    font-size: 36px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+  .lead strong { color: var(--ink); }
+
+  /* Zero-tax KPI Strip */
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 3px solid var(--ink);
+    border-bottom: 3px solid var(--ink);
+    margin-bottom: 58px;
+    background: var(--tint);
+  }
+  .kpi-cell {
+    padding: 30px 18px;
+    text-align: center;
+    border-right: 2px solid var(--line);
+  }
+  .kpi-cell:last-child { border-right: none; }
+  .kpi-num {
+    font-family: var(--serif);
+    font-size: 68px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.05;
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi-label {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    margin-top: 10px;
+  }
+
+  /* Sections */
+  section {
+    margin-bottom: 64px;
+  }
+  .sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 4px solid var(--ink);
+    padding-bottom: 14px;
+    margin-bottom: 30px;
+    gap: 16px;
+  }
+  h2 {
+    font-family: var(--serif);
+    font-size: 54px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+  .sec-kicker {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  /* Rate Grid */
+  .rate-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 4px solid var(--ink);
+    margin-bottom: 26px;
+  }
+  .rate-card {
+    padding: 38px 34px;
+  }
+  .rate-card:first-child {
+    background: var(--tint);
+    border-right: 4px solid var(--ink);
+  }
+  .rate-tag {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    margin-bottom: 14px;
+  }
+  .rate-big {
+    font-family: var(--serif);
+    font-size: 92px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 16px;
+  }
+  .rate-card:last-child .rate-big {
+    color: var(--accent);
+  }
+  .rate-desc {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.38;
+  }
+
+  .callout-rule {
+    border-left: 10px solid var(--accent);
+    background: var(--accent-bg);
+    padding: 28px 32px;
+    font-size: 36px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .callout-rule strong { color: var(--accent); }
+
+  /* Equation + Bridge Chart */
+  .eq-box {
+    background: var(--ink);
+    color: #FFFFFF;
+    padding: 34px 36px;
+    margin-bottom: 28px;
+  }
+  .eq-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #B7C8DC;
+    margin-bottom: 14px;
+  }
+  .eq-row {
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.6;
+  }
+  .op-plus { color: #F9B8AC; }
+  .op-minus { color: #8DE5C1; }
+
+  .chart-card {
+    border: 2px solid var(--line);
+    background: var(--tint);
+    padding: 28px 28px 22px;
+    margin-bottom: 30px;
+  }
+  .chart-caption {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .chip-demo {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    border: 2px solid var(--line);
+    background: #FFFFFF;
+    padding: 2px 12px;
+  }
+
+  /* Adjustment Ledger */
+  .ledger {
+    border-top: 3px solid var(--ink);
+  }
+  .ledger-item {
+    display: grid;
+    grid-template-columns: 152px 1fr;
+    gap: 24px;
+    padding: 26px 0;
+    border-bottom: 2px solid var(--line);
+    align-items: start;
+  }
+  .badge {
+    font-size: 28px;
+    font-weight: 700;
+    text-align: center;
+    padding: 10px 8px;
+    border: 3px solid currentColor;
+  }
+  .badge-deduct { color: var(--green); background: var(--green-bg); }
+  .badge-add { color: var(--accent); background: var(--accent-bg); }
+  .badge-note { color: var(--ink); background: var(--tint); }
+  .ledger-title {
+    font-size: 40px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
+    line-height: 1.25;
+  }
+  .ledger-body {
+    font-size: 36px;
+    line-height: 1.48;
+    color: var(--ink-soft);
+  }
+
+  /* Worked Example */
+  .ex-sub {
+    font-size: 36px;
+    color: var(--ink-soft);
+    margin-bottom: 26px;
+  }
+  .ex-sub strong { color: var(--ink); }
+
+  .ex-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 36px;
+  }
+  .ex-table td {
+    padding: 22px 14px;
+    border-bottom: 2px solid var(--line);
+    vertical-align: middle;
+  }
+  .ex-table td.num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .ex-table tr.subtotal td {
+    border-top: 4px solid var(--ink);
+    border-bottom: 2px solid var(--line);
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .ex-table tr.deduct td {
+    color: var(--green);
+    font-weight: 700;
+  }
+  .ex-table tr.final td {
+    background: var(--ink);
+    color: #FFFFFF;
+    border-bottom: none;
+    padding: 30px 24px;
+    font-size: 42px;
+    font-weight: 700;
+  }
+  .ex-table tr.final td.num {
+    font-family: var(--serif);
+    font-size: 56px;
+  }
+  .eff-strip {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--tint);
+    border: 2px solid var(--line);
+    border-top: none;
+    padding: 20px 24px;
+    font-size: 30px;
+    color: var(--ink-soft);
+  }
+  .eff-strip strong {
+    color: var(--ink);
+    font-size: 36px;
+  }
+
+  /* Practical Notes */
+  .note-block {
+    border-top: 5px solid var(--ink);
+    padding: 24px 0 32px;
+  }
+  .note-title {
+    font-family: var(--serif);
+    font-size: 44px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 12px;
+    line-height: 1.25;
+  }
+  .note-text {
+    font-size: 36px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+  .note-text strong { color: var(--ink); }
+
+  /* Footer */
+  footer {
+    border-top: 4px solid var(--ink);
+    padding-top: 26px;
+    margin-top: 24px;
+    font-size: 28px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+  footer strong { color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="canvas">
+
+  <nav style="display:flex;justify-content:space-between;align-items:center;padding-bottom:18px;margin-bottom:24px;border-bottom:2px solid #C7D1DE;font-size:28px;font-weight:700;">
+    <a href="../index.html" style="color:#0B2545;text-decoration:none;">← 返回指南目錄</a>
+    <span style="color:#B83524;">指南 #01</span>
+  </nav>
+
+  <!-- Masthead -->
+  <header class="masthead">
+    <div class="meta-row">
+      <span>香港有限公司稅務指南</span>
+      <span class="meta-tag">2025/26 課稅年度</span>
+    </div>
+    <h1>香港有限公司<br>利得稅速查</h1>
+    <p class="lead">香港以<strong>簡單低稅率</strong>及<strong>地域來源原則</strong>為基礎：只有喺香港產生或得自香港嘅利潤先要交稅；離岸利潤可申請豁免。</p>
+  </header>
+
+  <!-- Zero-Tax Strip -->
+  <div class="kpi-strip">
+    <div class="kpi-cell">
+      <div class="kpi-num">0%</div>
+      <div class="kpi-label">增值稅 VAT/GST</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-num">0%</div>
+      <div class="kpi-label">股息稅</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-num">0%</div>
+      <div class="kpi-label">資本增值稅</div>
+    </div>
+  </div>
+
+  <!-- Section 1: Two-Tiered Profits Tax -->
+  <section>
+    <div class="sec-head">
+      <h2>兩級制利得稅率</h2>
+      <span class="sec-kicker">稅制架構</span>
+    </div>
+
+    <div class="rate-grid">
+      <div class="rate-card">
+        <div class="rate-tag">優惠稅率｜首層</div>
+        <div class="rate-big">8.25%</div>
+        <div class="rate-desc">首 HK$2,000,000<br>應評稅利潤</div>
+      </div>
+      <div class="rate-card">
+        <div class="rate-tag">標準稅率｜超出部分</div>
+        <div class="rate-big">16.5%</div>
+        <div class="rate-desc">超過 HK$2,000,000<br>應評稅利潤</div>
+      </div>
+    </div>
+
+    <div class="callout-rule">
+      <strong>留意「關連實體」限制：</strong>如果同一個集團或同一個股東控制多間有關連嘅公司，<strong>只可以揀其中一間</strong>享用 8.25% 優惠稅率，其餘關連公司所有利潤都要按 16.5% 計算。
+    </div>
+  </section>
+
+  <!-- Section 2: Tax Adjustment -->
+  <section>
+    <div class="sec-head">
+      <h2>應評稅利潤點樣計？</h2>
+      <span class="sec-kicker">稅務調整</span>
+    </div>
+
+    <div class="eq-box">
+      <div class="eq-title">唔係睇銀行戶口收支，而係經稅務調整（Tax Adjustment）</div>
+      <div class="eq-row">
+        應評稅利潤 ＝ 會計純利
+        <span class="op-minus">− 非應課稅收入</span>
+        <span class="op-plus">+ 不可扣稅開支</span>
+        <span class="op-plus">+ 會計折舊</span>
+        <span class="op-minus">− 稅務折舊免稅額</span>
+        <span class="op-minus">− 承前稅務虧損</span>
+      </div>
+    </div>
+
+    <!-- Conceptual Waterfall SVG (width 904 matched 1:1 to rendered width to prevent font shrinkage) -->
+    <div class="chart-card">
+      <div class="chart-caption">
+        <span>調整方向流程（由會計純利推算）</span>
+        <span class="chip-demo">示意</span>
+      </div>
+      <svg viewBox="0 0 904 236" width="904" height="236" style="width:100%;height:auto;display:block;" aria-label="稅務調整瀑布流程示意圖">
+        <!-- baseline -->
+        <line x1="0" y1="184" x2="904" y2="184" stroke="#9AA9BC" stroke-width="2"/>
+        <!-- 1. Accounting profit -->
+        <rect x="10" y="72" width="128" height="112" fill="#0B2545"/>
+        <text x="74" y="222" text-anchor="middle" font-size="30" fill="#0B2545" font-weight="700" font-family="Noto Sans CJK HK, sans-serif">會計純利</text>
+        <!-- connector -->
+        <line x1="138" y1="72" x2="162" y2="72" stroke="#627D98" stroke-width="2" stroke-dasharray="4,4"/>
+        <!-- 2. Non-taxable income (down) -->
+        <rect x="162" y="72" width="128" height="38" fill="#0F6444"/>
+        <text x="226" y="58" text-anchor="middle" font-size="30" fill="#0F6444" font-weight="700" font-family="Noto Sans CJK HK, sans-serif">−減除</text>
+        <text x="226" y="222" text-anchor="middle" font-size="30" fill="#2E4A66" font-weight="700" font-family="Noto Sans CJK HK, sans-serif">非課稅</text>
+        <!-- connector -->
+        <line x1="290" y1="110" x2="314" y2="110" stroke="#627D98" stroke-width="2" stroke-dasharray="4,4"/>
+        <!-- 3. Non-deductible + acct depreciation (up) -->
+        <rect x="314" y="54" width="128" height="56" fill="#B83524"/>
+        <text x="378" y="40" text-anchor="middle" font-size="30" fill="#B83524" font-weight="700" font-family="Noto Sans CJK HK, sans-serif">+加回</text>
+        <text x="378" y="222" text-anchor="middle" font-size="30" fill="#2E4A66" font-weight="700" font-family="Noto Sans CJK HK, sans-serif">不可扣</text>
+        <!-- connector -->
+        <line x1="442" y1="54" x2="466" y2="54" stroke="#627D98" stroke-width="2" stroke-dasharray="4,4"/>
+        <!-- 4. Tax depreciation allowance (down) -->
+        <rect x="466" y="54" width="128" height="44" fill="#0F6444"/>
+        <text x="530" y="40" text-anchor="middle" font-size="30" fill="#0F6444" font-weight="700" font-family="Noto Sans CJK HK, sans-serif">−免稅額</text>
+        <text x="530" y="222" text-anchor="middle" font-size="30" fill="#2E4A66" font-weight="700" font-family="Noto Sans CJK HK, sans-serif">折舊額</text>
+        <!-- connector -->
+        <line x1="594" y1="98" x2="618" y2="98" stroke="#627D98" stroke-width="2" stroke-dasharray="4,4"/>
+        <!-- 5. Loss brought forward (down) -->
+        <rect x="618" y="98" width="120" height="28" fill="#0F6444"/>
+        <text x="678" y="84" text-anchor="middle" font-size="30" fill="#0F6444" font-weight="700" font-family="Noto Sans CJK HK, sans-serif">−虧損</text>
+        <text x="678" y="222" text-anchor="middle" font-size="30" fill="#2E4A66" font-weight="700" font-family="Noto Sans CJK HK, sans-serif">承前數</text>
+        <!-- connector -->
+        <line x1="738" y1="126" x2="762" y2="126" stroke="#627D98" stroke-width="2" stroke-dasharray="4,4"/>
+        <!-- 6. Assessable profits -->
+        <rect x="762" y="126" width="132" height="58" fill="#0B2545"/>
+        <text x="828" y="112" text-anchor="middle" font-size="30" fill="#0B2545" font-weight="700" font-family="Noto Sans CJK HK, sans-serif">計稅基準</text>
+        <text x="828" y="222" text-anchor="middle" font-size="30" fill="#0B2545" font-weight="700" font-family="Noto Sans CJK HK, sans-serif">應評稅</text>
+      </svg>
+    </div>
+
+    <div class="ledger">
+      <div class="ledger-item">
+        <div class="badge badge-deduct">可扣除</div>
+        <div>
+          <div class="ledger-title">一般營運開支</div>
+          <div class="ledger-body">租金、員工薪金、MPF 強制性供款、董事袍金、核數費等為產生應評稅利潤嘅支出。</div>
+        </div>
+      </div>
+      <div class="ledger-item">
+        <div class="badge badge-add">加回</div>
+        <div>
+          <div class="ledger-title">不可扣除開支</div>
+          <div class="ledger-body">與業務無關嘅私人開支、資本性開支（如買物業或裝修）、超額慈善捐款、罰款等。</div>
+        </div>
+      </div>
+      <div class="ledger-item">
+        <div class="badge badge-deduct">減除</div>
+        <div>
+          <div class="ledger-title">非應課稅收入</div>
+          <div class="ledger-body">派發嘅股息收入、離岸業務利潤、符合條件嘅資本增值等。</div>
+        </div>
+      </div>
+      <div class="ledger-item">
+        <div class="badge badge-note">替代</div>
+        <div>
+          <div class="ledger-title">折舊免稅額</div>
+          <div class="ledger-body">會計折舊唔可直接扣稅，須改用稅務局規定比例（例：一般機械及設備首年可扣 60%）。</div>
+        </div>
+      </div>
+      <div class="ledger-item">
+        <div class="badge badge-deduct">結轉</div>
+        <div>
+          <div class="ledger-title">稅務虧損</div>
+          <div class="ledger-body">如果公司今年蝕錢，虧損可以無限期帶落去（Carry forward），抵銷未來年度應評稅利潤。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Worked Example -->
+  <section>
+    <div class="sec-head">
+      <h2>計算例子：HK$3,000,000</h2>
+      <span class="sec-kicker">稅款實例</span>
+    </div>
+    <p class="ex-sub">假設有限公司<strong>冇關連公司</strong>，稅務調整後應評稅利潤為 <strong>HK$3,000,000</strong>：</p>
+
+    <div class="chart-card">
+      <div class="chart-caption">
+        <span>應評稅利潤兩級拆分（總額 HK$3,000,000）</span>
+      </div>
+      <svg viewBox="0 0 904 176" width="904" height="176" style="width:100%;height:auto;display:block;" aria-label="兩級制利潤分層圖">
+        <!-- Exact 2:1 ratio -->
+        <rect x="0" y="14" width="600" height="76" fill="#0B2545"/>
+        <text x="300" y="63" text-anchor="middle" font-size="32" fill="#FFFFFF" font-family="Noto Sans CJK HK, sans-serif" font-weight="700">首 HK$2M｜8.25%</text>
+
+        <rect x="604" y="14" width="300" height="76" fill="#B83524"/>
+        <text x="754" y="63" text-anchor="middle" font-size="32" fill="#FFFFFF" font-family="Noto Sans CJK HK, sans-serif" font-weight="700">餘 $1M｜16.5%</text>
+
+        <!-- Bracket stems -->
+        <line x1="300" y1="90" x2="300" y2="122" stroke="#0B2545" stroke-width="4"/>
+        <line x1="754" y1="90" x2="754" y2="122" stroke="#B83524" stroke-width="4"/>
+
+        <!-- Resulting equal tax amounts -->
+        <text x="300" y="162" text-anchor="middle" font-size="34" fill="#0B2545" font-family="Noto Sans CJK HK, sans-serif" font-weight="700">稅款 HK$165,000</text>
+        <text x="754" y="162" text-anchor="middle" font-size="34" fill="#B83524" font-family="Noto Sans CJK HK, sans-serif" font-weight="700">稅款 HK$165,000</text>
+      </svg>
+    </div>
+
+    <table class="ex-table">
+      <tbody>
+        <tr>
+          <td>首 HK$2,000,000 × 8.25%</td>
+          <td class="num">HK$165,000</td>
+        </tr>
+        <tr>
+          <td>餘下 HK$1,000,000 × 16.5%</td>
+          <td class="num">HK$165,000</td>
+        </tr>
+        <tr class="subtotal">
+          <td>總應繳稅款（未扣寬減）</td>
+          <td class="num">HK$330,000</td>
+        </tr>
+        <tr class="deduct">
+          <td>減：2025/26 寬減 100%（上限）</td>
+          <td class="num">− HK$3,000</td>
+        </tr>
+        <tr class="final">
+          <td>實際最後應繳稅款</td>
+          <td class="num">HK$327,000</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="eff-strip">
+      <span>按寬減後稅款 ÷ HK$3,000,000 計算</span>
+      <span>實際有效稅率 <strong>10.9%</strong></span>
+    </div>
+  </section>
+
+  <!-- Section 4: Practical Notes -->
+  <section>
+    <div class="sec-head">
+      <h2>實際要注意嘅地方</h2>
+      <span class="sec-kicker">實務重點</span>
+    </div>
+
+    <div class="note-block">
+      <div class="note-title">暫繳利得稅（Provisional Profits Tax）</div>
+      <div class="note-text">稅局通常會喺同一張評稅單入面，除咗收返上年度嘅最後評稅稅款外，仲會預收下年度嘅暫繳稅（一般按上年度應評稅利潤估算）。<strong>公司第一年有賺錢報稅時，有機會要一次過準備「雙倍」差唔多嘅稅款現金流</strong>；之後每年會扣返之前交咗嘅暫繳稅。</div>
+
+      <div class="chart-card" style="margin-top:26px; margin-bottom:0;">
+        <div class="chart-caption">
+          <span>假設每年稅額相若之現金流節奏</span>
+          <span class="chip-demo">示意</span>
+        </div>
+        <svg viewBox="0 0 904 176" width="904" height="176" style="width:100%;height:auto;display:block;" aria-label="暫繳利得稅首年與翌年現金流對比示意">
+          <!-- Year 1 -->
+          <text x="0" y="56" font-size="30" fill="#0B2545" font-weight="700" font-family="Noto Sans CJK HK, sans-serif">第 1 年</text>
+          <rect x="136" y="16" width="374" height="58" fill="#0B2545"/>
+          <text x="323" y="56" text-anchor="middle" font-size="30" fill="#FFFFFF" font-weight="700" font-family="Noto Sans CJK HK, sans-serif">首年最後評稅</text>
+          <rect x="516" y="16" width="374" height="58" fill="#B83524"/>
+          <text x="703" y="56" text-anchor="middle" font-size="30" fill="#FFFFFF" font-weight="700" font-family="Noto Sans CJK HK, sans-serif">預收下年暫繳稅</text>
+
+          <!-- Year 2 -->
+          <text x="0" y="142" font-size="30" fill="#0B2545" font-weight="700" font-family="Noto Sans CJK HK, sans-serif">第 2 年</text>
+          <rect x="136" y="102" width="374" height="58" fill="#EBF6F1" stroke="#0F6444" stroke-width="3"/>
+          <text x="323" y="142" text-anchor="middle" font-size="30" fill="#0F6444" font-weight="700" font-family="Noto Sans CJK HK, sans-serif">扣返上年已交暫繳</text>
+          <rect x="516" y="102" width="374" height="58" fill="#B83524"/>
+          <text x="703" y="142" text-anchor="middle" font-size="30" fill="#FFFFFF" font-weight="700" font-family="Noto Sans CJK HK, sans-serif">新一年暫繳稅</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="note-block">
+      <div class="note-title">必須做核數（法定審計）</div>
+      <div class="note-text">根據香港《公司條例》，有限公司唔同無限公司，無論有冇賺錢甚至冇營業，報稅時一般都要委託香港執業會計師做<strong>法定審計（Audit）</strong>，再連同利得稅計算表（Tax Computation）一併交畀稅局（休止活動公司除外）。</div>
+    </div>
+
+    <div class="note-block">
+      <div class="note-title">老闆自己出糧（薪俸稅規劃）</div>
+      <div class="note-text">有限公司同老闆係獨立法人，公司可以合法支薪或發放董事袍金畀老闆。該筆薪金可以當公司開支扣減利得稅，而老闆個人則需要申報薪俸稅（有個人免稅額）。</div>
+    </div>
+  </section>
+
+  <footer>
+    <strong>資料核實與免責聲明：</strong>依據香港稅務局（IRD）現行法團兩級制利得稅及 2026-27 年度財政預算案（2025/26 課稅年度 100% 寬減、每宗個案上限 HK$3,000，已於 2026 年 5 月 22 日刊憲）編製；「寬減」僅適用於最後評稅，不適用於暫繳稅。正式報稅同稅務調整建議交由香港執業會計師或稅務顧問確認。
+  </footer>
+
+</div>
+</body>
+</html>

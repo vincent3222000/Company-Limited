@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, initial-scale=1.0">
+<title>成立香港有限公司全流程速查（2026/27）</title>
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --ink: #0B2545;
+    --ink-soft: #2E4A66;
+    --line: #C7D1DE;
+    --accent: #B83524;
+    --accent-bg: #FCF1EF;
+    --green: #0F6444;
+    --green-bg: #EBF6F1;
+    --tint: #F3F6FA;
+    --sans: "Noto Sans CJK HK", "Noto Sans CJK TC", "PingFang HK", "Microsoft JhengHei", sans-serif;
+    --serif: "Noto Serif CJK HK", "Noto Serif CJK TC", serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 36px;
+    line-height: 1.48;
+    -webkit-font-smoothing: antialiased;
+  }
+  .canvas {
+    width: 1080px;
+    padding: 64px 60px 56px;
+    background: var(--bg);
+  }
+
+  /* Masthead */
+  .masthead {
+    border-top: 10px solid var(--ink);
+    border-bottom: 4px solid var(--ink);
+    padding: 28px 0 36px;
+    margin-bottom: 44px;
+  }
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    margin-bottom: 20px;
+  }
+  .meta-tag { color: var(--accent); }
+  h1 {
+    font-family: var(--serif);
+    font-size: 82px;
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-bottom: 22px;
+  }
+  .lead {
+    font-size: 36px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+  .lead strong { color: var(--ink); }
+
+  /* KPI Strip */
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 3px solid var(--ink);
+    border-bottom: 3px solid var(--ink);
+    margin-bottom: 58px;
+    background: var(--tint);
+  }
+  .kpi-cell {
+    padding: 30px 18px;
+    text-align: center;
+    border-right: 2px solid var(--line);
+  }
+  .kpi-cell:last-child { border-right: none; }
+  .kpi-num {
+    font-family: var(--serif);
+    font-size: 62px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.08;
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi-label {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    margin-top: 10px;
+  }
+
+  /* Sections */
+  section { margin-bottom: 64px; }
+  .sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 4px solid var(--ink);
+    padding-bottom: 14px;
+    margin-bottom: 30px;
+    gap: 16px;
+  }
+  h2 {
+    font-family: var(--serif);
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+  .sec-kicker {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  /* Chart Cards */
+  .chart-card {
+    border: 2px solid var(--line);
+    background: var(--tint);
+    padding: 28px 28px 24px;
+    margin-bottom: 30px;
+  }
+  .chart-caption {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .chip-demo {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    border: 2px solid var(--line);
+    background: #FFFFFF;
+    padding: 2px 12px;
+  }
+
+  /* Ledger List */
+  .ledger { border-top: 3px solid var(--ink); }
+  .ledger-item {
+    display: grid;
+    grid-template-columns: 148px 1fr;
+    gap: 24px;
+    padding: 26px 0;
+    border-bottom: 2px solid var(--line);
+    align-items: start;
+  }
+  .badge {
+    font-size: 28px;
+    font-weight: 700;
+    text-align: center;
+    padding: 10px 8px;
+    border: 3px solid currentColor;
+  }
+  .badge-req { color: var(--ink); background: var(--tint); }
+  .badge-doc { color: var(--green); background: var(--green-bg); }
+  .badge-warn { color: var(--accent); background: var(--accent-bg); }
+  .ledger-title {
+    font-size: 40px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
+    line-height: 1.25;
+  }
+  .ledger-body {
+    font-size: 36px;
+    line-height: 1.48;
+    color: var(--ink-soft);
+  }
+  .ledger-body strong { color: var(--ink); }
+
+  /* Fee Table */
+  .fee-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 34px;
+    margin-bottom: 22px;
+  }
+  .fee-table th {
+    text-align: left;
+    font-size: 28px;
+    color: var(--ink-soft);
+    padding: 14px 12px;
+    border-bottom: 4px solid var(--ink);
+  }
+  .fee-table th.num, .fee-table td.num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .fee-table td {
+    padding: 22px 12px;
+    border-bottom: 2px solid var(--line);
+    vertical-align: middle;
+  }
+  .fee-table td.num { font-weight: 700; }
+  .fee-table tr.total td {
+    background: var(--ink);
+    color: #FFFFFF;
+    border-bottom: none;
+    padding: 28px 18px;
+    font-size: 38px;
+    font-weight: 700;
+  }
+  .fee-table tr.total td.num {
+    font-family: var(--serif);
+    font-size: 46px;
+  }
+
+  .callout-rule {
+    border-left: 10px solid var(--accent);
+    background: var(--accent-bg);
+    padding: 26px 30px;
+    font-size: 36px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .callout-rule strong { color: var(--accent); }
+
+  /* Checklist blocks */
+  .note-block {
+    border-top: 5px solid var(--ink);
+    padding: 24px 0 30px;
+  }
+  .note-title {
+    font-family: var(--serif);
+    font-size: 44px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 12px;
+    line-height: 1.25;
+  }
+  .note-text {
+    font-size: 36px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+  .note-text strong { color: var(--ink); }
+
+  footer {
+    border-top: 4px solid var(--ink);
+    padding-top: 26px;
+    margin-top: 24px;
+    font-size: 28px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+  footer strong { color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="canvas">
+
+  <nav style="display:flex;justify-content:space-between;align-items:center;padding-bottom:18px;margin-bottom:24px;border-bottom:2px solid #C7D1DE;font-size:28px;font-weight:700;">
+    <a href="../index.html" style="color:#0B2545;text-decoration:none;">← 返回指南目錄</a>
+    <span style="color:#B83524;">指南 #02</span>
+  </nav>
+
+  <!-- Masthead -->
+  <header class="masthead">
+    <div class="meta-row">
+      <span>香港有限公司實務指南 #02</span>
+      <span class="meta-tag">2026/27 最新收費</span>
+    </div>
+    <h1>成立香港有限公司<br>全流程速查</h1>
+    <p class="lead">喺香港開立本地私人股份有限公司，經<strong>一站式公司註冊及商業登記</strong>提交表格，同步取得<strong>公司註冊證明書（CR）</strong>同<strong>商業登記證（BR）</strong>。</p>
+  </header>
+
+  <!-- KPI Strip -->
+  <div class="kpi-strip">
+    <div class="kpi-cell">
+      <div class="kpi-num">HK$3,895</div>
+      <div class="kpi-label">電子成立政府總費</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-num">1 位</div>
+      <div class="kpi-label">最少自然人董事</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-num">1 個月</div>
+      <div class="kpi-label">開妥 BR 後報稅備查</div>
+    </div>
+  </div>
+
+  <!-- Section 1: 4-Step Flow -->
+  <section>
+    <div class="sec-head">
+      <h2>成立公司 4 大步驟</h2>
+      <span class="sec-kicker">註冊流程</span>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-caption">
+        <span>一站式申請流程（電子交付最快約 1 小時／數個工作天）</span>
+        <span class="chip-demo">示意</span>
+      </div>
+      <svg viewBox="0 0 904 190" width="904" height="190" style="width:100%;height:auto;display:block;" aria-label="成立香港有限公司四步驟流程示意">
+        <!-- Step 1 -->
+        <rect x="0" y="20" width="204" height="118" fill="#0B2545"/>
+        <text x="102" y="64" text-anchor="middle" font-size="28" fill="#B7C8DC" font-weight="700" font-family="Noto Sans CJK HK, sans-serif">第 1 步</text>
+        <text x="102" y="108" text-anchor="middle" font-size="32" fill="#FFFFFF" font-weight="700" font-family="Noto Sans CJK HK, sans-serif">查名擬章程</text>
+        <!-- Arrow -->
+        <polygon points="210,79 226,69 226,89" fill="#B83524" transform="rotate(180 218 79)"/>
+        <!-- Step 2 -->
+        <rect x="234" y="20" width="204" height="118" fill="#0B2545"/>
+        <text x="336" y="64" text-anchor="middle" font-size="28" fill="#B7C8DC" font-weight="700" font-family="Noto Sans CJK HK, sans-serif">第 2 步</text>
+        <text x="336" y="108" text-anchor="middle" font-size="32" fill="#FFFFFF" font-weight="700" font-family="Noto Sans CJK HK, sans-serif">填交 NNC1</text>
+        <!-- Arrow -->
+        <polygon points="444,79 460,69 460,89" fill="#B83524" transform="rotate(180 452 79)"/>
+        <!-- Step 3 -->
+        <rect x="468" y="20" width="204" height="118" fill="#0F6444"/>
+        <text x="570" y="64" text-anchor="middle" font-size="28" fill="#CBEADA" font-weight="700" font-family="Noto Sans CJK HK, sans-serif">第 3 步</text>
+        <text x="570" y="108" text-anchor="middle" font-size="32" fill="#FFFFFF" font-weight="700" font-family="Noto Sans CJK HK, sans-serif">領 CR + BR</text>
+        <!-- Arrow -->
+        <polygon points="678,79 694,69 694,89" fill="#B83524" transform="rotate(180 686 79)"/>
+        <!-- Step 4 -->
+        <rect x="702" y="20" width="202" height="118" fill="#B83524"/>
+        <text x="803" y="64" text-anchor="middle" font-size="28" fill="#F9CEC7" font-weight="700" font-family="Noto Sans CJK HK, sans-serif">第 4 步</text>
+        <text x="803" y="108" text-anchor="middle" font-size="32" fill="#FFFFFF" font-weight="700" font-family="Noto Sans CJK HK, sans-serif">備冊＋開戶</text>
+
+        <text x="452" y="176" text-anchor="middle" font-size="28" fill="#2E4A66" font-weight="700" font-family="Noto Sans CJK HK, sans-serif">同步完成公司註冊處（CR）及稅務局商業登記（IRD）</text>
+      </svg>
+    </div>
+
+    <div class="ledger">
+      <div class="ledger-item">
+        <div class="badge badge-req">必備條件</div>
+        <div>
+          <div class="ledger-title">公司名稱（中／英或兩者皆有）</div>
+          <div class="ledger-body">唔可以同現有登記公司相同；中文須以「<strong>有限公司</strong>」結尾，英文須以「<strong>Limited</strong>」結尾。</div>
+        </div>
+      </div>
+      <div class="ledger-item">
+        <div class="badge badge-req">必備架構</div>
+        <div>
+          <div class="ledger-title">董事與股東</div>
+          <div class="ledger-body">最少 <strong>1 名自然人董事</strong>（可同時兼任唯一股東），無香港居民身份限制；法人董事不能取代自然人董事。</div>
+        </div>
+      </div>
+      <div class="ledger-item">
+        <div class="badge badge-req">法定要求</div>
+        <div>
+          <div class="ledger-title">公司秘書＋註冊辦事處</div>
+          <div class="ledger-body">公司秘書須通常居於香港嘅個人或香港註冊持牌法團；註冊辦事處<strong>必須為香港實體地址</strong>（不可用郵政信箱）。</div>
+        </div>
+      </div>
+      <div class="ledger-item">
+        <div class="badge badge-doc">核心文件</div>
+        <div>
+          <div class="ledger-title">NNC1 表格＋組織章程細則</div>
+          <div class="ledger-body">遞交<strong>法團成立表格（NNC1）</strong>、<strong>組織章程細則（Articles of Association）</strong>及致商業登記署通知書（IRBR1）。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: 2026/27 Government Fees -->
+  <section>
+    <div class="sec-head">
+      <h2>2026/27 政府法定收費</h2>
+      <span class="sec-kicker">成本拆解</span>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-caption">
+        <span>電子成立（1 年期 BR）政府費用比例：HK$3,895</span>
+      </div>
+      <svg viewBox="0 0 904 134" width="904" height="134" style="width:100%;height:auto;display:block;" aria-label="電子成立香港有限公司政府費用構成比例圖">
+        <!-- Proportional bar: 1545/3895 = 39.7%, 2200/3895 = 56.5%, 150/3895 = 3.8% -->
+        <rect x="0" y="14" width="358" height="66" fill="#0B2545"/>
+        <text x="179" y="58" text-anchor="middle" font-size="28" fill="#FFFFFF" font-weight="700" font-family="Noto Sans CJK HK, sans-serif">CR 註冊 $1,545</text>
+
+        <rect x="362" y="14" width="504" height="66" fill="#0F6444"/>
+        <text x="614" y="58" text-anchor="middle" font-size="28" fill="#FFFFFF" font-weight="700" font-family="Noto Sans CJK HK, sans-serif">BR 登記費 $2,200</text>
+
+        <rect x="870" y="14" width="34" height="66" fill="#B83524"/>
+        <text x="0" y="118" font-size="28" fill="#B83524" font-weight="700" font-family="Noto Sans CJK HK, sans-serif">右方紅色：破欠基金徵費 HK$150（2026 年 4 月 1 日起恢復徵收）</text>
+      </svg>
+    </div>
+
+    <table class="fee-table">
+      <thead>
+        <tr>
+          <th>費用項目</th>
+          <th class="num">電子交付</th>
+          <th class="num">印本交付</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>公司註冊費（NNC1）<br><span style="font-size:28px;color:#2E4A66;">若申請不獲批，可分別退回 $1,280 / $1,425</span></td>
+          <td class="num">HK$1,545</td>
+          <td class="num">HK$1,720</td>
+        </tr>
+        <tr>
+          <td>1 年期商業登記費＋徵費<br><span style="font-size:28px;color:#2E4A66;">HK$2,200 登記費 ＋ HK$150 徵費</span></td>
+          <td class="num">HK$2,350</td>
+          <td class="num">HK$2,350</td>
+        </tr>
+        <tr class="total">
+          <td>政府法定總費用（首年）</td>
+          <td class="num">HK$3,895</td>
+          <td class="num">HK$4,070</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout-rule">
+      <strong>留意 2026/27 徵費恢復：</strong>2024 年 4 月至 2026 年 3 月期間豁免嘅 <strong>HK$150 商業登記徵費已於 2026 年 4 月 1 日起恢復</strong>。如選 3 年期商業登記證，總額為 <strong>HK$6,170</strong>（登記費 $5,720 ＋ 徵費 $450）。
+    </div>
+  </section>
+
+  <!-- Section 3: Post-incorporation -->
+  <section>
+    <div class="sec-head">
+      <h2>拎完 CR / BR 之後要做乜？</h2>
+      <span class="sec-kicker">開業備忘</span>
+    </div>
+
+    <div class="note-block">
+      <div class="note-title">建立法定冊籍同重要控制人登記冊（SCR）</div>
+      <div class="note-text">成立後須備存<strong>成員登記冊、董事登記冊、公司秘書登記冊</strong>及<strong>重要控制人登記冊（SCR）</strong>，並委任一名指定代表協助執法人員查閱 SCR。</div>
+    </div>
+
+    <div class="note-block">
+      <div class="note-title">唯一董事唔可以兼任公司秘書</div>
+      <div class="note-text">若有限公司只有 <strong>1 名董事</strong>，該名董事<strong>唔可以同時出任公司秘書</strong>，亦唔可以委任一間唯一董事係同一人嘅法團做秘書。</div>
+    </div>
+
+    <div class="note-block">
+      <div class="note-title">留意公司秘書同專業服務費</div>
+      <div class="note-text">以上 HK$3,895／HK$4,070 僅屬<strong>政府法定費用</strong>；如委託秘書公司提供註冊地址、公司秘書及開戶協助，須另計年費（視服務內容而定）。</div>
+    </div>
+  </section>
+
+  <footer>
+    <strong>資料核實與來源（2026-12-31）：</strong>依據香港公司註冊處《公司條例》主要收費表（cr.gov.hk）及稅務局《商業登記費及徵費收費表》（ird.gov.hk，2026 年 4 月 1 日至 2027 年 3 月 31 日適用）編製。本頁只供學習參考，正式成立程序及公司章程建議由持牌公司秘書或律師協助。
+  </footer>
+
+</div>
+</body>
+</html>
