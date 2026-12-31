@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, initial-scale=1.0">
+<title>香港有限公司更改資料申報速查（轉董事、改地址、改名、轉股）</title>
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --ink: #0B2545;
+    --ink-soft: #2E4A66;
+    --line: #C7D1DE;
+    --accent: #B83524;
+    --accent-bg: #FCF1EF;
+    --green: #0F6444;
+    --green-bg: #EBF6F1;
+    --tint: #F3F6FA;
+    --sans: "Noto Sans CJK HK", "Noto Sans CJK TC", "PingFang HK", "Microsoft JhengHei", sans-serif;
+    --serif: "Noto Serif CJK HK", "Noto Serif CJK TC", serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 36px;
+    line-height: 1.48;
+    -webkit-font-smoothing: antialiased;
+  }
+  .canvas {
+    width: 1080px;
+    padding: 64px 60px 56px;
+    background: var(--bg);
+  }
+
+  /* Nav Bar */
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 18px;
+    margin-bottom: 24px;
+    border-bottom: 2px solid var(--line);
+    font-size: 28px;
+    font-weight: 700;
+  }
+  nav a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  nav a:hover {
+    color: var(--accent);
+  }
+  .nav-tag {
+    color: var(--accent);
+  }
+
+  /* Masthead */
+  .masthead {
+    border-top: 10px solid var(--ink);
+    border-bottom: 4px solid var(--ink);
+    padding: 28px 0 36px;
+    margin-bottom: 44px;
+  }
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    margin-bottom: 20px;
+  }
+  .meta-tag { color: var(--accent); }
+  h1 {
+    font-family: var(--serif);
+    font-size: 78px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-bottom: 22px;
+  }
+  .lead {
+    font-size: 36px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+  .lead strong { color: var(--ink); }
+
+  /* KPI Strip */
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 3px solid var(--ink);
+    border-bottom: 3px solid var(--ink);
+    margin-bottom: 58px;
+    background: var(--tint);
+  }
+  .kpi-cell {
+    padding: 30px 18px;
+    text-align: center;
+    border-right: 2px solid var(--line);
+  }
+  .kpi-cell:last-child { border-right: none; }
+  .kpi-num {
+    font-family: var(--serif);
+    font-size: 60px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.08;
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi-num.accent { color: var(--accent); }
+  .kpi-num.green { color: var(--green); }
+  .kpi-label {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    margin-top: 10px;
+  }
+
+  /* Sections */
+  section { margin-bottom: 64px; }
+  .sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 4px solid var(--ink);
+    padding-bottom: 14px;
+    margin-bottom: 30px;
+    gap: 16px;
+  }
+  h2 {
+    font-family: var(--serif);
+    font-size: 50px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+  .sec-kicker {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  /* Chart Cards */
+  .chart-card {
+    border: 2px solid var(--line);
+    background: var(--tint);
+    padding: 28px 28px 24px;
+    margin-bottom: 30px;
+  }
+  .chart-caption {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .chip-demo {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    border: 2px solid var(--line);
+    background: #FFFFFF;
+    padding: 2px 12px;
+  }
+
+  /* Ledger List */
+  .ledger { border-top: 3px solid var(--ink); }
+  .ledger-item {
+    display: grid;
+    grid-template-columns: 156px 1fr;
+    gap: 24px;
+    padding: 26px 0;
+    border-bottom: 2px solid var(--line);
+    align-items: start;
+  }
+  .badge {
+    font-size: 28px;
+    font-weight: 700;
+    text-align: center;
+    padding: 10px 6px;
+    border: 3px solid currentColor;
+    line-height: 1.25;
+  }
+  .badge-req { color: var(--ink); background: var(--tint); }
+  .badge-doc { color: var(--green); background: var(--green-bg); }
+  .badge-warn { color: var(--accent); background: var(--accent-bg); }
+  .ledger-title {
+    font-size: 40px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
+    line-height: 1.25;
+  }
+  .ledger-body {
+    font-size: 36px;
+    line-height: 1.48;
+    color: var(--ink-soft);
+  }
+  .ledger-body strong { color: var(--ink); }
+
+  /* Tables */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 34px;
+    margin-bottom: 26px;
+  }
+  .data-table th {
+    text-align: left;
+    font-size: 28px;
+    color: var(--ink-soft);
+    padding: 14px 12px;
+    border-bottom: 4px solid var(--ink);
+    background: var(--tint);
+  }
+  .data-table th.num, .data-table td.num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .data-table td {
+    padding: 22px 12px;
+    border-bottom: 2px solid var(--line);
+    vertical-align: middle;
+  }
+  .data-table td.num { font-weight: 700; }
+  .data-table tr.highlight td {
+    background: var(--accent-bg);
+  }
+
+  /* Callout & Notes */
+  .callout-rule {
+    border-left: 10px solid var(--accent);
+    background: var(--accent-bg);
+    padding: 26px 30px;
+    font-size: 36px;
+    line-height: 1.5;
+    color: var(--ink);
+    margin-bottom: 28px;
+  }
+  .callout-rule strong { color: var(--accent); }
+
+  .callout-green {
+    border-left: 10px solid var(--green);
+    background: var(--green-bg);
+    padding: 26px 30px;
+    font-size: 36px;
+    line-height: 1.5;
+    color: var(--ink);
+    margin-bottom: 28px;
+  }
+  .callout-green strong { color: var(--green); }
+
+  .note-block {
+    border-top: 5px solid var(--ink);
+    padding: 24px 0 30px;
+  }
+  .note-title {
+    font-family: var(--serif);
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 12px;
+    line-height: 1.25;
+  }
+  .note-text {
+    font-size: 36px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+  .note-text strong { color: var(--ink); }
+
+  /* Footer */
+  footer {
+    border-top: 4px solid var(--ink);
+    padding-top: 26px;
+    margin-top: 36px;
+    font-size: 28px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+  footer strong { color: var(--ink); }
+  footer a {
+    color: var(--ink-soft);
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+
+  <!-- Navigation Bar -->
+  <nav>
+    <a href="../index.html">← 返回指南目錄</a>
+    <span class="nav-tag">指南 #03</span>
+  </nav>
+
+  <!-- Masthead -->
+  <header class="masthead">
+    <div class="meta-row">
+      <span>香港有限公司實務指南 #03</span>
+      <span class="meta-tag">合規與申報・法定變更</span>
+    </div>
+    <h1>更改公司資料申報速查<br>轉董事・改地址・改名・轉股</h1>
+    <p class="lead">香港有限公司運作期間，不論係<strong>換董事、改註冊辦事處、改公司名定係轉讓股權</strong>，均受《公司條例》（第622章）嚴格規範。搞清申報表格、時限與印花稅，避免<strong>罰款 HK$50,000 或凍結戶口</strong>。</p>
+  </header>
+
+  <!-- KPI Strip -->
+  <div class="kpi-strip">
+    <div class="kpi-cell">
+      <div class="kpi-num accent">15 日</div>
+      <div class="kpi-label">董事／地址／改名法定限期</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-num green">HK$0</div>
+      <div class="kpi-label">ND2A / NR1 準時交付規費</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-num">0.2%</div>
+      <div class="kpi-label">轉股從價印花稅（買賣各 0.1%）</div>
+    </div>
+  </div>
+
+  <!-- Section 1: Core Forms & Deadlines -->
+  <section>
+    <div class="sec-head">
+      <h2>4 大常見公司變更申報全覽</h2>
+      <span class="sec-kicker">法定表格與時限</span>
+    </div>
+
+    <!-- SVG Diagram 1: Filing Map -->
+    <div class="chart-card">
+      <div class="chart-caption">
+        <span>變更類型、申報表格、受理機構與時限全覽</span>
+        <span class="chip-demo">示意</span>
+      </div>
+      <svg viewBox="0 0 904 460" width="904" height="460" style="width:100%;height:auto;display:block;" aria-label="香港有限公司4大變更申報表格、受理機構與時限示意圖">
+        <!-- Background Grid / Cards -->
+        <!-- Row 1: ND2A Change Directors -->
+        <g transform="translate(0, 10)">
+          <rect x="0" y="0" width="904" height="96" fill="#FFFFFF" stroke="#0B2545" stroke-width="2"/>
+          <rect x="0" y="0" width="170" height="96" fill="#0B2545"/>
+          <text x="85" y="44" text-anchor="middle" font-size="28" fill="#FFFFFF" font-weight="700" font-family="Noto Sans CJK HK, sans-serif">轉董事／秘書</text>
+          <text x="85" y="78" text-anchor="middle" font-size="28" fill="#FFFFFF" font-weight="700" font-family="Noto Sans CJK HK, sans-serif">表格 ND2A</text>
+          
+          <text x="195" y="42" font-size="30" fill="#0B2545" font-weight="700" font-family="Noto Sans CJK HK, sans-serif">委任或辭任生效起計</text>
+          <text x="195" y="76" font-size="28" fill="#2E4A66" font-family="Noto Sans CJK HK, sans-serif">改住址／個人資料則交表格 ND2B</text>
+
+          <rect x="670" y="20" width="214" height="56" fill="#FCF1EF" stroke="#B83524" stroke-width="2"/>
+          <text x="777" y="58" text-anchor="middle" font-size="30" fill="#B83524" font-weight="700" font-family="Noto Sans CJK HK, sans-serif">15 日內交 CR</text>
+        </g>
+
+        <!-- Row 2: NR1 Change Address -->
+        <g transform="translate(0, 122)">
+          <rect x="0" y="0" width="904" height="96" fill="#FFFFFF" stroke="#0B2545" stroke-width="2"/>
+          <rect x="0" y="0" width="170" height="96" fill="#0B2545"/>
+          <text x="85" y="44" text-anchor="middle" font-size="28" fill="#FFFFFF" font-weight="700" font-family="Noto Sans CJK HK, sans-serif">改註冊地址</text>
+          <text x="85" y="78" text-anchor="middle" font-size="28" fill="#FFFFFF" font-weight="700" font-family="Noto Sans CJK HK, sans-serif">表格 NR1</text>
+          
+          <text x="195" y="42" font-size="30" fill="#0B2545" font-weight="700" font-family="Noto Sans CJK HK, sans-serif">地址變更生效日起計</text>
+          <text x="195" y="76" font-size="28" fill="#2E4A66" font-family="Noto Sans CJK HK, sans-serif">須為香港實體地址（不可用郵箱）＋知會 BR</text>
+
+          <rect x="670" y="20" width="214" height="56" fill="#FCF1EF" stroke="#B83524" stroke-width="2"/>
+          <text x="777" y="58" text-anchor="middle" font-size="30" fill="#B83524" font-weight="700" font-family="Noto Sans CJK HK, sans-serif">15 日內交 CR</text>
+        </g>
+
+        <!-- Row 3: NNC2 Change Name -->
+        <g transform="translate(0, 234)">
+          <rect x="0" y="0" width="904" height="96" fill="#FFFFFF" stroke="#0B2545" stroke-width="2"/>
+          <rect x="0" y="0" width="170" height="96" fill="#0B2545"/>
+          <text x="85" y="44" text-anchor="middle" font-size="28" fill="#FFFFFF" font-weight="700" font-family="Noto Sans CJK HK, sans-serif">更改公司名</text>
+          <text x="85" y="78" text-anchor="middle" font-size="28" fill="#FFFFFF" font-weight="700" font-family="Noto Sans CJK HK, sans-serif">表格 NNC2</text>
+          
+          <text x="195" y="42" font-size="30" fill="#0B2545" font-weight="700" font-family="Noto Sans CJK HK, sans-serif">通過股東特別決議案後</text>
+          <text x="195" y="76" font-size="28" fill="#2E4A66" font-family="Noto Sans CJK HK, sans-serif">規費 HK$295・獲發改名證明書後正式生效</text>
+
+          <rect x="670" y="20" width="214" height="56" fill="#FCF1EF" stroke="#B83524" stroke-width="2"/>
+          <text x="777" y="58" text-anchor="middle" font-size="30" fill="#B83524" font-weight="700" font-family="Noto Sans CJK HK, sans-serif">15 日內交 CR</text>
+        </g>
+
+        <!-- Row 4: Share Transfer Stamp Duty -->
+        <g transform="translate(0, 346)">
+          <rect x="0" y="0" width="904" height="96" fill="#FFFFFF" stroke="#0F6444" stroke-width="2"/>
+          <rect x="0" y="0" width="170" height="96" fill="#0F6444"/>
+          <text x="85" y="44" text-anchor="middle" font-size="28" fill="#FFFFFF" font-weight="700" font-family="Noto Sans CJK HK, sans-serif">股份轉讓</text>
+          <text x="85" y="78" text-anchor="middle" font-size="28" fill="#FFFFFF" font-weight="700" font-family="Noto Sans CJK HK, sans-serif">轉讓書+成交單</text>
+          
+          <text x="195" y="42" font-size="30" fill="#0F6444" font-weight="700" font-family="Noto Sans CJK HK, sans-serif">毋須即時向 CR 交付獨立表格！</text>
+          <text x="195" y="76" font-size="28" fill="#2E4A66" font-family="Noto Sans CJK HK, sans-serif">稅局打厘印 → 2 個月內入冊 → 下期 NAR1 申報</text>
+
+          <rect x="670" y="20" width="214" height="56" fill="#EBF6F1" stroke="#0F6444" stroke-width="2"/>
+          <text x="777" y="58" text-anchor="middle" font-size="30" fill="#0F6444" font-weight="700" font-family="Noto Sans CJK HK, sans-serif">稅務局打厘印</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Ledger Details -->
+    <div class="ledger">
+      <div class="ledger-item">
+        <div class="badge badge-req">ND2A/ND2B</div>
+        <div>
+          <div class="ledger-title">更改董事及公司秘書（委任／辭職／改資料）</div>
+          <div class="ledger-body">
+            公司委任新董事、董事辭職或更換公司秘書，必須於變更生效日起 <strong>15 日內</strong>向公司註冊處交付表格 <strong>ND2A</strong>；若純粹更改董事通訊地址或護照號碼，則提交 <strong>ND2B</strong>。若董事已辭職但公司遲遲唔申報，該董事可親自向 CR 交付表格 <strong>ND4</strong> 自保。
+          </div>
+        </div>
+      </div>
+
+      <div class="ledger-item">
+        <div class="badge badge-req">NR1</div>
+        <div>
+          <div class="ledger-title">更改註冊辦事處地址（Registered Office）</div>
+          <div class="ledger-body">
+            註冊辦事處係接收政府法定信件嘅法定地址，搬遷或更換秘書公司地址後，必須於 <strong>15 日內</strong>交付表格 <strong>NR1</strong>。<strong>法定地址必須為香港境內實體地址</strong>，法例嚴禁使用郵政信箱（P.O. Box）。同時須於 1 個月內書面通知商業登記署。
+          </div>
+        </div>
+      </div>
+
+      <div class="ledger-item">
+        <div class="badge badge-doc">NNC2</div>
+        <div>
+          <div class="ledger-title">更改公司名稱（特別決議案＋規費 HK$295）</div>
+          <div class="ledger-body">
+            更改公司中文或英文名稱，必須先由股東大會通過<strong>特別決議案（Special Resolution，須獲至少 75% 表決權贊成）</strong>。決議通過後 <strong>15 日內</strong>向 CR 交付表格 <strong>NNC2</strong> 及規費 <strong>HK$295</strong>。注意：新名並非決議當日生效，而係以 CR 簽發<strong>「公司更改名稱證明書」</strong>之日為準。
+          </div>
+        </div>
+      </div>
+
+      <div class="ledger-item">
+        <div class="badge badge-warn">轉股澄清</div>
+        <div>
+          <div class="ledger-title">轉股（Transfer of Shares）唔好搵 CR 表格！</div>
+          <div class="ledger-body">
+            好多初創老闆四處搵「轉股表格交付 CR」，其實<strong>公司註冊處並無獨立轉股申報表</strong>！現有股份買賣係由稅務局印花稅署徵稅（打厘印），並於公司內部更新<strong>成員登記冊</strong>。新股東名單只會喺下一年度嘅<strong>周年申報表（NAR1）</strong>公開呈現。（若是增發新股，先至要交表格 NSC1）。
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Share Transfer Stamp Duty -->
+  <section>
+    <div class="sec-head">
+      <h2>股份轉讓（轉股）印花稅與計稅拆解</h2>
+      <span class="sec-kicker">稅局打厘印實務</span>
+    </div>
+
+    <!-- SVG Diagram 2: Stamp Duty Logic -->
+    <div class="chart-card">
+      <div class="chart-caption">
+        <span>股份轉讓計稅基數：成交代價 vs 資產淨值（NAV）取其高者</span>
+        <span class="chip-demo">示意</span>
+      </div>
+      <svg viewBox="0 0 904 360" width="904" height="360" style="width:100%;height:auto;display:block;" aria-label="香港有限公司轉股印花稅計算與核稅邏輯圖">
+        <!-- Dual evaluation boxes -->
+        <g transform="translate(0, 10)">
+          <!-- Left: Consideration -->
+          <rect x="0" y="0" width="436" height="130" fill="#FFFFFF" stroke="#0B2545" stroke-width="3"/>
+          <rect x="0" y="0" width="436" height="44" fill="#0B2545"/>
+          <text x="218" y="32" text-anchor="middle" font-size="28" fill="#FFFFFF" font-weight="700" font-family="Noto Sans CJK HK, sans-serif">指標 A：合約買賣代價（Consideration）</text>
+          <text x="218" y="86" text-anchor="middle" font-size="34" fill="#0B2545" font-weight="700" font-family="Noto Sans CJK HK, sans-serif">雙方協議成交金額</text>
+          <text x="218" y="116" text-anchor="middle" font-size="28" fill="#2E4A66" font-family="Noto Sans CJK HK, sans-serif">例如 HK$100,000（或象徵式 $1）</text>
+
+          <!-- Right: NAV -->
+          <rect x="468" y="0" width="436" height="130" fill="#FFFFFF" stroke="#0B2545" stroke-width="3"/>
+          <rect x="468" y="0" width="436" height="44" fill="#0B2545"/>
+          <text x="686" y="32" text-anchor="middle" font-size="28" fill="#FFFFFF" font-weight="700" font-family="Noto Sans CJK HK, sans-serif">指標 B：公司資產淨值（NAV 折算）</text>
+          <text x="686" y="86" text-anchor="middle" font-size="34" fill="#0B2545" font-weight="700" font-family="Noto Sans CJK HK, sans-serif">按審計／最新管理帳目</text>
+          <text x="686" y="116" text-anchor="middle" font-size="28" fill="#2E4A66" font-family="Noto Sans CJK HK, sans-serif">公司淨資產 × 轉讓股權比例</text>
+        </g>
+
+        <!-- Downward Arrows to Max rule -->
+        <g transform="translate(0, 150)">
+          <rect x="232" y="0" width="440" height="54" fill="#FCF1EF" stroke="#B83524" stroke-width="2"/>
+          <text x="452" y="38" text-anchor="middle" font-size="30" fill="#B83524" font-weight="700" font-family="Noto Sans CJK HK, sans-serif">▼ 兩者以「較高者」作為計稅基數 ▼</text>
+        </g>
+
+        <!-- Bottom: Tax breakdown bar -->
+        <g transform="translate(0, 224)">
+          <rect x="0" y="0" width="904" height="120" fill="#FFFFFF" stroke="#0B2545" stroke-width="3"/>
+          
+          <rect x="20" y="20" width="410" height="80" fill="#F3F6FA" stroke="#0B2545" stroke-width="2"/>
+          <text x="225" y="58" text-anchor="middle" font-size="30" fill="#0B2545" font-weight="700" font-family="Noto Sans CJK HK, sans-serif">買賣成交單據（Notes）</text>
+          <text x="225" y="88" text-anchor="middle" font-size="28" fill="#B83524" font-weight="700" font-family="Noto Sans CJK HK, sans-serif">合共 0.2%（買方 0.1% + 賣方 0.1%）</text>
+
+          <text x="452" y="68" text-anchor="middle" font-size="36" fill="#0B2545" font-weight="700" font-family="Noto Sans CJK HK, sans-serif">＋</text>
+
+          <rect x="474" y="20" width="410" height="80" fill="#EBF6F1" stroke="#0F6444" stroke-width="2"/>
+          <text x="679" y="58" text-anchor="middle" font-size="30" fill="#0F6444" font-weight="700" font-family="Noto Sans CJK HK, sans-serif">轉讓文書（Transfer）</text>
+          <text x="679" y="88" text-anchor="middle" font-size="28" fill="#0F6444" font-weight="700" font-family="Noto Sans CJK HK, sans-serif">定額印花稅 HK$5.00</text>
+        </g>
+      </svg>
+    </div>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>轉股情景實例</th>
+          <th class="num">協議代價</th>
+          <th class="num">淨資產 NAV</th>
+          <th class="num">應繳總印花稅</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>情景一：新公司無盈利資產（作價 $10,000）</td>
+          <td class="num">HK$10,000</td>
+          <td class="num">HK$10,000</td>
+          <td class="num">HK$25（$20 + $5）</td>
+        </tr>
+        <tr>
+          <td>情景二：公司累積盈利大，作價低於 NAV</td>
+          <td class="num">HK$10,000</td>
+          <td class="num">HK$1,000,000</td>
+          <td class="num" style="color:#B83524;">HK$2,005（按 NAV 計）</td>
+        </tr>
+        <tr class="highlight">
+          <td>情景三：股東平價/零元轉讓（餽贈 Gift）</td>
+          <td class="num">HK$0</td>
+          <td class="num">HK$500,000</td>
+          <td class="num" style="color:#B83524;">HK$1,005（稅局照計 0.2%）</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout-rule">
+      <strong>切忌心存僥倖象徵式「$1 轉股」避稅：</strong>稅務局印花稅署在加蓋印花時，要求附上<strong>最近期經審計財務報表</strong>或 <strong>3 個月內經董事核證嘅管理帳目（Management Accounts）</strong>。如成交代價低於公司所代表之淨資產值（NAV），稅務局將強制以 NAV 計算 0.2% 印花稅！
+    </div>
+  </section>
+
+  <!-- Section 3: 4 Major Pitfalls -->
+  <section>
+    <div class="sec-head">
+      <h2>老闆必睇：更改資料 4 大常見踩坑</h2>
+      <span class="sec-kicker">風險防範</span>
+    </div>
+
+    <div class="note-block">
+      <div class="note-title">一、以為簽完內部約就搞掂，漏報 CR 觸犯刑責</div>
+      <div class="note-text">
+        董事辭任或新董事入局，即使內部股東及董事會已簽署決議，只要<strong>未喺 15 日內交付表格 ND2A</strong>，公司及其每名責任人即屬違法，一經定罪最高可處<strong>第 5 級罰款（HK$50,000）</strong>及持續違法<strong>每日罰款 HK$1,000</strong>。
+      </div>
+    </div>
+
+    <div class="note-block">
+      <div class="note-title">二、轉股逾期打厘印，印花稅罰款最高達 10 倍</div>
+      <div class="note-text">
+        根據《印花稅條例》，轉股成交單據如在香港簽立，須於簽署後儘速加蓋印花。逾期加蓋印花罰款極之高昂：<strong>逾期 1 個月內罰 2 倍稅款；1 至 2 個月罰 4 倍；超過 2 個月罰 10 倍！</strong>
+      </div>
+    </div>
+
+    <div class="note-block">
+      <div class="note-title">三、改註冊辦事處（CR），漏咗商業登記地址（BR）</div>
+      <div class="note-text">
+        向公司註冊處交付表格 NR1 更改註冊辦事處後，記得商業登記署（BRO）亦須於 <strong>1 個月內書面通知（表格 IRC3111A）</strong>。若兩處地址不符或收唔到稅務局利得稅報稅表，可能直接招致估稅及傳票罰款。
+      </div>
+    </div>
+
+    <div class="note-block">
+      <div class="note-title">四、忘記同步通知銀行，隨時被凍結商業戶口</div>
+      <div class="note-text">
+        香港銀行受金管局反洗錢（AML）嚴密監管，會定期自動巡查 CR 查冊資料。若發現<strong>公司董事或持有超過 25% 股份之實益控制人已更換</strong>，但未向銀行主動提交變更證明及通過 KYC 審查，銀行有權<strong>即時暫停網上理財或凍結公司戶口</strong>。
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Post-Change Action Checklist -->
+  <section>
+    <div class="sec-head">
+      <h2>變更完成後續必辦清單</h2>
+      <span class="sec-kicker">合規落地</span>
+    </div>
+
+    <div class="callout-green">
+      <strong>7 日及 2 個月重要內部登記：</strong>
+      <ul style="margin-top:12px;margin-left:36px;line-height:1.6;">
+        <li><strong>重要控制人登記冊（SCR）：</strong>若股份轉讓或董事變更令實益擁有權改變（達 25% 表決權/股份），須於確認後 <strong>7 日內</strong>更新內部 SCR。</li>
+        <li><strong>成員登記冊（Register of Members）：</strong>轉股完成打厘印後，須於 <strong>2 個月內</strong>更新成員名冊並向新股東簽發新股票。</li>
+        <li><strong>公司印章與對外資料：</strong>如更改公司名稱，須即時鑄造新原子印、簽名章及鋼印，並於全部對外發票、合約及網站全面更換新名稱。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p><strong>資料核實與來源（2026-12-31）：</strong></p>
+    <p>1. 香港公司註冊處《公司條例》（第622章）指明表格及法定申報時限（<a href="https://www.cr.gov.hk" target="_blank" rel="noopener">cr.gov.hk</a>）</p>
+    <p>2. 香港稅務局《印花稅條例》（第117章）證券買賣印花稅率及加蓋印花須知（<a href="https://www.ird.gov.hk" target="_blank" rel="noopener">ird.gov.hk</a>，現行從價印花稅率為 0.2%）</p>
+    <p style="margin-top:12px;font-size:28px;color:#2E4A66;">免責聲明：本資訊圖專為香港有限公司實務學習編製，並非法律或稅務專業意見。各類公司重大結構變更及股權協議建議諮詢執業香港會計師、公司秘書或法律顧問。</p>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -12,7 +12,7 @@ window.HK_TOPICS_DATA = {
     "進階與結束業務"
   ],
   "rotationState": {
-    "lastCategoryIndex": 0
+    "lastCategoryIndex": 1
   },
   "topics": [
     {
@@ -46,15 +46,32 @@ window.HK_TOPICS_DATA = {
       ],
       "date": "2026-12-31",
       "readTime": "4 分鐘"
+    },
+    {
+      "id": "03",
+      "title": "更改公司資料申報速查（轉董事、改地址、改名、轉股）",
+      "slug": "hk-company-particulars-change",
+      "path": "topics/03-hk-company-particulars-change.html",
+      "category": "合規與申報",
+      "summary": "換董事交 ND2A、改地址交 NR1（15日內規費 HK$0）、改名通過特別決議交 NNC2（HK$295），轉股毋須交 CR 但須加蓋 0.2% 印花稅兼更新 SCR。",
+      "tags": [
+        "ND2A",
+        "NR1",
+        "轉股印花稅",
+        "公司改名",
+        "SCR"
+      ],
+      "date": "2026-12-31",
+      "readTime": "4 分鐘"
     }
   ],
   "backlogCounts": {
     "註冊與架構": 4,
-    "合規與申報": 4,
+    "合規與申報": 3,
     "稅務與審計": 6,
     "銀行、財務與現金流": 3,
     "僱員、合約與勞資": 3,
     "進階與結束業務": 3
   },
-  "updatedAt": "2026-12-31 10:52 HKT"
+  "updatedAt": "2026-12-31 11:03 HKT"
 };
