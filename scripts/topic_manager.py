@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 TOPICS_JSON = ROOT / "topics.json"
 TOPICS_DATA_JS = ROOT / "topics-data.js"
 TOPICS_LOG_MD = ROOT / "topics-log.md"
+INDEX_HTML = ROOT / "index.html"
 
 
 def load_data() -> dict:
@@ -69,6 +70,28 @@ def write_topics_data_js(data: dict) -> None:
         f"window.HK_TOPICS_DATA = {json.dumps(payload, ensure_ascii=False, indent=2)};\n"
     )
     TOPICS_DATA_JS.write_text(js_content, encoding="utf-8")
+    sync_index_html_fallback(payload)
+
+
+def sync_index_html_fallback(payload: dict) -> None:
+    if not INDEX_HTML.exists():
+        return
+    start_marker = "/* __HK_TOPICS_DATA_START__ */"
+    end_marker = "/* __HK_TOPICS_DATA_END__ */"
+    html = INDEX_HTML.read_text(encoding="utf-8")
+    if start_marker not in html or end_marker not in html:
+        return
+    inline_js = (
+        f"{start_marker}\n"
+        f"window.HK_TOPICS_DATA = window.HK_TOPICS_DATA || {json.dumps(payload, ensure_ascii=False, indent=2)};\n"
+        f"{end_marker}"
+    )
+    pattern = re.compile(
+        re.escape(start_marker) + r".*?" + re.escape(end_marker),
+        re.DOTALL,
+    )
+    updated = pattern.sub(lambda _m: inline_js, html, count=1)
+    INDEX_HTML.write_text(updated, encoding="utf-8")
 
 
 def write_topics_log_md(data: dict) -> None:
