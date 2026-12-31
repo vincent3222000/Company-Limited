@@ -2,7 +2,7 @@
 <html lang="zh-Hant-HK">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=1080, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>香港有限公司更改資料申報速查（轉董事、改地址、改名、轉股）</title>
 <style>
   :root {
@@ -291,6 +291,157 @@
   footer a {
     color: var(--ink-soft);
     text-decoration: underline;
+  }
+
+  /* ===== Responsive PC / Mobile Reading Overrides ===== */
+  html, body {
+    width: 100%;
+    background: #F4F6F9;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+  .canvas {
+    width: 100%;
+    max-width: 860px;
+    margin: 28px auto;
+    padding: 36px 40px 32px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    box-shadow: 0 8px 28px rgba(11, 37, 69, 0.06);
+  }
+  nav, .meta-row, .sec-kicker, .kpi-label, .chart-caption, .data-table th, .badge, .badge-req, .badge-doc, .badge-warn, .step-badge, .svg-note, .chart-note {
+    font-size: 13px !important;
+  }
+  nav {
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+  }
+  .masthead {
+    border-top-width: 6px;
+    border-bottom-width: 2px;
+    padding: 18px 0 22px;
+    margin-bottom: 26px;
+  }
+  h1 {
+    font-size: 36px !important;
+    line-height: 1.25 !important;
+    margin-bottom: 14px;
+  }
+  h1 span {
+    font-size: 24px !important;
+    line-height: 1.35 !important;
+  }
+  .lead, .callout-rule, .callout-green, .callout, .note-text, .ledger-body, .step-body, .pitfall-body, .card-body, p, li {
+    font-size: 16px !important;
+    line-height: 1.68 !important;
+  }
+  .kpi-strip {
+    border-top-width: 2px;
+    border-bottom-width: 2px;
+    margin-bottom: 32px;
+  }
+  .kpi-cell {
+    padding: 18px 12px;
+  }
+  .kpi-num {
+    font-size: 30px !important;
+  }
+  .kpi-label {
+    margin-top: 6px;
+  }
+  section {
+    margin-bottom: 36px;
+  }
+  .sec-head {
+    border-bottom-width: 3px;
+    padding-bottom: 8px;
+    margin-bottom: 18px;
+  }
+  h2 {
+    font-size: 24px !important;
+    line-height: 1.3 !important;
+  }
+  h3 {
+    font-size: 19px !important;
+    line-height: 1.35 !important;
+  }
+  .chart-card {
+    padding: 18px 20px 16px;
+    margin-bottom: 20px;
+  }
+  .chart-card svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .data-table {
+    font-size: 15px !important;
+    margin-bottom: 18px;
+  }
+  .data-table th, .data-table td {
+    padding: 11px 12px !important;
+  }
+  .callout-rule, .callout-green, .callout {
+    border-left-width: 5px;
+    padding: 16px 20px;
+    margin: 18px 0;
+  }
+  .note-block {
+    padding: 16px 20px;
+    margin-bottom: 14px;
+    border-left-width: 5px;
+  }
+  .note-title, .ledger-title, .step-title, .pitfall-title, .card-title {
+    font-size: 18px !important;
+    margin-bottom: 6px;
+  }
+  .ledger-row {
+    padding: 14px 0;
+    gap: 16px;
+  }
+  .ledger-row .badge, .ledger-badge {
+    font-size: 12px !important;
+    padding: 4px 10px !important;
+    min-width: 84px !important;
+  }
+  .badge {
+    padding: 2px 8px;
+  }
+  .check-list, ul, ol {
+    margin-left: 22px !important;
+  }
+  .source-bar, footer {
+    border-top-width: 2px;
+    padding-top: 18px;
+    margin-top: 24px;
+    font-size: 13px !important;
+  }
+  .source-bar p, footer p, footer div, footer li {
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+    margin-bottom: 6px;
+  }
+  @media (max-width: 640px) {
+    .canvas {
+      margin: 0;
+      padding: 20px 16px 24px;
+      border: none;
+      box-shadow: none;
+    }
+    h1 { font-size: 26px !important; }
+    h1 span { font-size: 18px !important; }
+    h2 { font-size: 20px !important; }
+    .kpi-strip { grid-template-columns: 1fr; }
+    .kpi-cell { border-right: none; border-bottom: 1px solid var(--line); }
+    .kpi-cell:last-child { border-bottom: none; }
+    .data-table { display: block; overflow-x: auto; }
+    .ledger-row { grid-template-columns: 1fr !important; }
+  }
+  .data-table td span {
+    font-size: 13px !important;
+  }
+  nav a, nav span {
+    font-size: 14px !important;
   }
 </style>
 </head>

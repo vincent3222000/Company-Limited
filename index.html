@@ -463,47 +463,47 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* Card Grid */
+  /* Card List (1 row per topic) */
   .grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
+    grid-template-columns: 1fr;
+    gap: 16px;
   }
 
   .card {
     background: var(--surface);
     border: 1.5px solid var(--line);
-    border-top: 4px solid var(--navy);
+    border-left: 5px solid var(--navy);
     border-radius: 6px;
-    padding: 24px 22px 20px;
+    padding: 20px 26px 18px;
     text-decoration: none;
     color: inherit;
     display: flex;
     flex-direction: column;
-    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
   }
 
   .card:hover {
-    transform: translateY(-4px);
+    transform: translateY(-2px);
     box-shadow: var(--shadow-hover);
     border-color: var(--navy);
   }
 
   .card.is-latest {
-    border-top-color: var(--accent);
+    border-left-color: var(--accent);
   }
 
   .card-top {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
-    gap: 10px;
-    margin-bottom: 14px;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
   }
 
   .card-num {
     font-family: var(--serif);
-    font-size: 34px;
+    font-size: 28px;
     font-weight: 700;
     line-height: 1;
     color: var(--accent);
@@ -538,26 +538,25 @@
 
   .card-title {
     font-family: var(--serif);
-    font-size: 22px;
+    font-size: 21px;
     font-weight: 700;
-    line-height: 1.3;
+    line-height: 1.35;
     color: var(--ink);
-    margin-bottom: 10px;
+    margin-bottom: 6px;
   }
 
   .card-summary {
     font-size: 15px;
     line-height: 1.6;
     color: var(--ink-soft);
-    margin-bottom: 16px;
-    flex: 1;
+    margin-bottom: 12px;
   }
 
   .card-tags {
     display: flex;
     gap: 6px;
     flex-wrap: wrap;
-    margin-bottom: 18px;
+    margin-bottom: 14px;
   }
 
   .tag-chip {
@@ -570,7 +569,7 @@
 
   .card-foot {
     border-top: 1px solid var(--line);
-    padding-top: 14px;
+    padding-top: 12px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -629,7 +628,7 @@
 
   @media (max-width: 1024px) {
     .cat-matrix { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid { grid-template-columns: 1fr; }
   }
 
   @media (max-width: 760px) {
@@ -712,8 +711,8 @@
             <input type="search" id="search-input" class="search-input" placeholder="搜尋主題、關鍵字（例：利得稅、NNC1、BR、公司秘書）…" aria-label="搜尋指南">
           </div>
           <div class="sort-group" role="group" aria-label="排序方式">
-            <button type="button" class="sort-btn active" data-sort="newest">最新優先</button>
-            <button type="button" class="sort-btn" data-sort="id">編號順序</button>
+            <button type="button" class="sort-btn active" data-sort="id">編號順序</button>
+            <button type="button" class="sort-btn" data-sort="newest">最新優先</button>
           </div>
         </div>
         <div class="pill-row" id="filter-pills"></div>
@@ -840,7 +839,7 @@ window.HK_TOPICS_DATA = window.HK_TOPICS_DATA || {
     data: window.HK_TOPICS_DATA || { categories: [], topics: [], backlogCounts: {}, rotationState: { lastCategoryIndex: 0 } },
     category: "ALL",
     query: "",
-    sort: "newest"
+    sort: "id"
   };
 
   function escapeHtml(str) {
