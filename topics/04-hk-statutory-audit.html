@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, initial-scale=1.0">
+<title>香港有限公司法定審計（Audit）全流程速查：審計意見類型、常見調帳與合規防坑</title>
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --ink: #0B2545;
+    --ink-soft: #2E4A66;
+    --line: #C7D1DE;
+    --accent: #B83524;
+    --accent-bg: #FCF1EF;
+    --green: #0F6444;
+    --green-bg: #EBF6F1;
+    --tint: #F3F6FA;
+    --sans: "Noto Sans CJK HK", "Noto Sans CJK TC", "PingFang HK", "Microsoft JhengHei", sans-serif;
+    --serif: "Noto Serif CJK HK", "Noto Serif CJK TC", serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 36px;
+    line-height: 1.48;
+    -webkit-font-smoothing: antialiased;
+  }
+  .canvas {
+    width: 1080px;
+    padding: 64px 60px 56px;
+    background: var(--bg);
+  }
+
+  /* Nav Bar */
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 18px;
+    margin-bottom: 24px;
+    border-bottom: 2px solid var(--line);
+    font-size: 28px;
+    font-weight: 700;
+  }
+  nav a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  nav a:hover {
+    color: var(--accent);
+  }
+  .nav-tag {
+    color: var(--accent);
+  }
+
+  /* Masthead */
+  .masthead {
+    border-top: 10px solid var(--ink);
+    border-bottom: 4px solid var(--ink);
+    padding: 28px 0 36px;
+    margin-bottom: 44px;
+  }
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    margin-bottom: 20px;
+  }
+  .meta-tag { color: var(--accent); }
+  h1 {
+    font-family: var(--serif);
+    font-size: 76px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-bottom: 22px;
+  }
+  .lead {
+    font-size: 36px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+  .lead strong { color: var(--ink); }
+
+  /* KPI Strip */
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 3px solid var(--ink);
+    border-bottom: 3px solid var(--ink);
+    margin-bottom: 58px;
+    background: var(--tint);
+  }
+  .kpi-cell {
+    padding: 30px 18px;
+    text-align: center;
+    border-right: 2px solid var(--line);
+  }
+  .kpi-cell:last-child { border-right: none; }
+  .kpi-num {
+    font-family: var(--serif);
+    font-size: 60px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.08;
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi-num.accent { color: var(--accent); }
+  .kpi-num.green { color: var(--green); }
+  .kpi-label {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    margin-top: 10px;
+  }
+
+  /* Sections */
+  section { margin-bottom: 64px; }
+  .sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 4px solid var(--ink);
+    padding-bottom: 14px;
+    margin-bottom: 30px;
+    gap: 16px;
+  }
+  h2 {
+    font-family: var(--serif);
+    font-size: 50px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+  .sec-kicker {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  /* Chart Cards */
+  .chart-card {
+    border: 2px solid var(--line);
+    background: var(--tint);
+    padding: 28px 28px 24px;
+    margin-bottom: 30px;
+  }
+  .chart-caption {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+
+  /* Tables */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 24px;
+    font-size: 34px;
+  }
+  .data-table th, .data-table td {
+    padding: 18px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  .data-table th {
+    background: var(--ink);
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 28px;
+  }
+  .data-table tr:nth-child(even) td {
+    background: var(--tint);
+  }
+  .data-table tr.highlight td {
+    background: var(--accent-bg);
+  }
+
+  /* Callouts */
+  .callout-rule {
+    border-left: 10px solid var(--accent);
+    background: var(--accent-bg);
+    padding: 26px 30px;
+    margin: 28px 0;
+    font-size: 36px;
+    line-height: 1.5;
+  }
+  .callout-green {
+    border-left: 10px solid var(--green);
+    background: var(--green-bg);
+    padding: 26px 30px;
+    margin: 28px 0;
+    font-size: 36px;
+    line-height: 1.5;
+  }
+
+  /* Note Blocks */
+  .note-block {
+    border: 2px solid var(--line);
+    border-left: 10px solid var(--ink);
+    background: #FFFFFF;
+    padding: 26px 30px;
+    margin-bottom: 24px;
+  }
+  .note-title {
+    font-family: var(--serif);
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+  .note-text {
+    font-size: 36px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+
+  /* Tag Badges */
+  .badge {
+    display: inline-block;
+    padding: 4px 12px;
+    font-size: 28px;
+    font-weight: 700;
+    border-radius: 4px;
+    margin-right: 8px;
+  }
+  .badge-clean { background: var(--green-bg); color: var(--green); border: 1px solid var(--green); }
+  .badge-warn { background: #FFF4E5; color: #B76E00; border: 1px solid #B76E00; }
+  .badge-danger { background: var(--accent-bg); color: var(--accent); border: 1px solid var(--accent); }
+
+  /* Footer */
+  footer {
+    border-top: 3px solid var(--ink);
+    padding-top: 28px;
+    margin-top: 40px;
+    font-size: 30px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+  footer a {
+    color: var(--ink);
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+
+  <!-- Nav Bar -->
+  <nav>
+    <a href="../index.html">← 返回指南目錄</a>
+    <span class="nav-tag">指南 #04</span>
+  </nav>
+
+  <!-- Masthead -->
+  <header class="masthead">
+    <div class="meta-row">
+      <span>香港有限公司實務指南 · 系列 04</span>
+      <span class="meta-tag">稅務與審計</span>
+    </div>
+    <h1>法定審計（Audit）全流程速查<br><span style="font-size:56px;color:#2E4A66;">審計意見類型、5大常見調帳與合規防坑</span></h1>
+    <p class="lead">
+      根據香港《公司條例》（第622章），所有本地註冊有限公司（除合法休止公司外）每年<strong>必須委聘獨立執業會計師進行法定審計</strong>。審計報告唔單止係稅局申報利得稅（BIR51）嘅法定必備附件，更直接關乎<strong>銀行戶口存續、融資信貸與董事刑事責任</strong>！
+    </p>
+  </header>
+
+  <!-- KPI Strip -->
+  <div class="kpi-strip">
+    <div class="kpi-cell">
+      <div class="kpi-num accent">9 個月</div>
+      <div class="kpi-label">私人公司年結後向股東呈報時限（s.429）</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-num">4 大類</div>
+      <div class="kpi-label">HKSA 獨立審計意見類型</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-num green">7 年</div>
+      <div class="kpi-label">法定業務與會計憑證保留年限（s.51C）</div>
+    </div>
+  </div>
+
+  <!-- Section 1: 5-Step Lifecycle -->
+  <section>
+    <div class="sec-head">
+      <h2>法定審計 5 大實務階段全流程</h2>
+      <span class="sec-kicker">審計時間軸</span>
+    </div>
+
+    <!-- SVG 1: Lifecycle Flowchart -->
+    <div class="chart-card">
+      <div class="chart-caption">圖 1：香港有限公司法定審計標準週期（示意）</div>
+      <svg viewBox="0 0 960 480" width="100%" height="auto" style="display:block;font-family:'Noto Sans CJK HK',sans-serif;">
+        <!-- Step 1 -->
+        <g transform="translate(10, 20)">
+          <rect x="0" y="0" width="170" height="230" fill="#FFFFFF" stroke="#0B2545" stroke-width="3" rx="6" />
+          <rect x="0" y="0" width="170" height="50" fill="#0B2545" rx="4" />
+          <text x="85" y="34" fill="#FFFFFF" font-size="28" font-weight="700" text-anchor="middle">階段 1</text>
+          <text x="85" y="88" fill="#0B2545" font-size="30" font-weight="700" text-anchor="middle">年結理帳</text>
+          <text x="85" y="130" fill="#2E4A66" font-size="28" text-anchor="middle">試算表結算</text>
+          <text x="85" y="168" fill="#2E4A66" font-size="28" text-anchor="middle">銀行對帳單</text>
+          <text x="85" y="206" fill="#B83524" font-size="28" font-weight="700" text-anchor="middle">年結日後即做</text>
+        </g>
+        <path d="M 185 135 L 200 135" stroke="#B83524" stroke-width="4" marker-end="url(#arrow)" />
+
+        <!-- Step 2 -->
+        <g transform="translate(205, 20)">
+          <rect x="0" y="0" width="170" height="230" fill="#FFFFFF" stroke="#0B2545" stroke-width="3" rx="6" />
+          <rect x="0" y="0" width="170" height="50" fill="#0B2545" rx="4" />
+          <text x="85" y="34" fill="#FFFFFF" font-size="28" font-weight="700" text-anchor="middle">階段 2</text>
+          <text x="85" y="88" fill="#0B2545" font-size="30" font-weight="700" text-anchor="middle">核數委聘</text>
+          <text x="85" y="130" fill="#2E4A66" font-size="28" text-anchor="middle">簽委聘書EL</text>
+          <text x="85" y="168" fill="#2E4A66" font-size="28" text-anchor="middle">接獲資料清單</text>
+          <text x="85" y="206" fill="#0F6444" font-size="28" font-weight="700" text-anchor="middle">提早預約檔期</text>
+        </g>
+        <path d="M 380 135 L 395 135" stroke="#B83524" stroke-width="4" />
+
+        <!-- Step 3 -->
+        <g transform="translate(400, 20)">
+          <rect x="0" y="0" width="170" height="230" fill="#FFFFFF" stroke="#0B2545" stroke-width="3" rx="6" />
+          <rect x="0" y="0" width="170" height="50" fill="#0B2545" rx="4" />
+          <text x="85" y="34" fill="#FFFFFF" font-size="28" font-weight="700" text-anchor="middle">階段 3</text>
+          <text x="85" y="88" fill="#0B2545" font-size="30" font-weight="700" text-anchor="middle">實質審計</text>
+          <text x="85" y="130" fill="#2E4A66" font-size="28" text-anchor="middle">銀行詢證函</text>
+          <text x="85" y="168" fill="#2E4A66" font-size="28" text-anchor="middle">抽查單據發票</text>
+          <text x="85" y="206" fill="#2E4A66" font-size="28" text-anchor="middle">存貨盤點抽核</text>
+        </g>
+        <path d="M 575 135 L 590 135" stroke="#B83524" stroke-width="4" />
+
+        <!-- Step 4 -->
+        <g transform="translate(595, 20)">
+          <rect x="0" y="0" width="170" height="230" fill="#FFFFFF" stroke="#0B2545" stroke-width="3" rx="6" />
+          <rect x="0" y="0" width="170" height="50" fill="#0B2545" rx="4" />
+          <text x="85" y="34" fill="#FFFFFF" font-size="28" font-weight="700" text-anchor="middle">階段 4</text>
+          <text x="85" y="88" fill="#0B2545" font-size="30" font-weight="700" text-anchor="middle">調帳簽署</text>
+          <text x="85" y="130" fill="#2E4A66" font-size="28" text-anchor="middle">審計調整分錄</text>
+          <text x="85" y="168" fill="#2E4A66" font-size="28" text-anchor="middle">董事簽署聲明</text>
+          <text x="85" y="206" fill="#0F6444" font-size="28" font-weight="700" text-anchor="middle">出具正式報告</text>
+        </g>
+        <path d="M 770 135 L 785 135" stroke="#B83524" stroke-width="4" />
+
+        <!-- Step 5 -->
+        <g transform="translate(790, 20)">
+          <rect x="0" y="0" width="160" height="230" fill="#FFFFFF" stroke="#B83524" stroke-width="3" rx="6" />
+          <rect x="0" y="0" width="160" height="50" fill="#B83524" rx="4" />
+          <text x="80" y="34" fill="#FFFFFF" font-size="28" font-weight="700" text-anchor="middle">階段 5</text>
+          <text x="80" y="88" fill="#B83524" font-size="30" font-weight="700" text-anchor="middle">報稅存檔</text>
+          <text x="80" y="130" fill="#2E4A66" font-size="28" text-anchor="middle">提交 BIR51</text>
+          <text x="80" y="168" fill="#2E4A66" font-size="28" text-anchor="middle">股東大會呈報</text>
+          <text x="80" y="206" fill="#0B2545" font-size="28" font-weight="700" text-anchor="middle">法定留存 7年</text>
+        </g>
+
+        <!-- Bottom Timeline Bar -->
+        <g transform="translate(10, 290)">
+          <rect x="0" y="0" width="940" height="150" fill="#FFFFFF" stroke="#C7D1DE" stroke-width="2" rx="6" />
+          <text x="30" y="45" fill="#0B2545" font-size="30" font-weight="700">關鍵法定時限與責任提醒：</text>
+          <text x="30" y="85" fill="#2E4A66" font-size="28">• <tspan font-weight="700" fill="#B83524">呈報股東（s.429）：</tspan>私人有限公司須於會計參照期結束後 <tspan font-weight="700">9 個月內</tspan>向股東呈交審計報表。</text>
+          <text x="30" y="125" fill="#2E4A66" font-size="28">• <tspan font-weight="700" fill="#0B2545">利得稅申報（BIR51）：</tspan>通常於發出後 1 個月內交回，有稅務代表可申請整批延期（Block Extension）。</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="note-block">
+      <div class="note-title">香港審計權限與資格法定要求</div>
+      <div class="note-text">
+        香港法例規定，法定核數師必須持有<strong>香港會計及財務匯報局（AFRC）頒發之有效執業牌照</strong>（CPA Practising）。任何非執業會計師、外國註冊會計師或普通秘書公司，均<strong>無權簽署</strong>符合《公司條例》之法定核數師報告。
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: 4 Audit Opinion Types -->
+  <section>
+    <div class="sec-head">
+      <h2>解讀 4 種核數意見：邊種會令銀行封戶？</h2>
+      <span class="sec-kicker">HKSA 700 / 705</span>
+    </div>
+
+    <!-- SVG 2: 2x2 Audit Decision Matrix -->
+    <div class="chart-card">
+      <div class="chart-caption">圖 2：HKSA 705 審計意見 2x2 決策矩陣（示意）</div>
+      <svg viewBox="0 0 960 520" width="100%" height="auto" style="display:block;font-family:'Noto Sans CJK HK',sans-serif;">
+        <!-- Headers -->
+        <rect x="180" y="10" width="370" height="60" fill="#0B2545" rx="4" />
+        <text x="365" y="50" fill="#FFFFFF" font-size="28" font-weight="700" text-anchor="middle">重大但不廣泛 (Not Pervasive)</text>
+
+        <rect x="570" y="10" width="370" height="60" fill="#B83524" rx="4" />
+        <text x="755" y="50" fill="#FFFFFF" font-size="28" font-weight="700" text-anchor="middle">重大且廣泛 (Pervasive)</text>
+
+        <!-- Left Row 1 Header -->
+        <rect x="10" y="90" width="150" height="190" fill="#2E4A66" rx="4" />
+        <text x="85" y="155" fill="#FFFFFF" font-size="30" font-weight="700" text-anchor="middle">財務報表</text>
+        <text x="85" y="195" fill="#FFFFFF" font-size="30" font-weight="700" text-anchor="middle">重大錯誤陳述</text>
+        <text x="85" y="235" fill="#C7D1DE" font-size="28" text-anchor="middle">Misstatement</text>
+
+        <!-- Cell 1: Qualified -->
+        <rect x="180" y="90" width="370" height="190" fill="#FFF8EE" stroke="#B76E00" stroke-width="2" rx="4" />
+        <text x="200" y="135" fill="#B76E00" font-size="32" font-weight="700">保留意見 (Qualified)</text>
+        <text x="200" y="175" fill="#2E4A66" font-size="28">「除……影響外，真實而公平」</text>
+        <text x="200" y="215" fill="#2E4A66" font-size="28">成因：某特定項目入錯或未調整</text>
+        <text x="200" y="255" fill="#B76E00" font-size="28" font-weight="700">影響：銀行要求書面解釋/降額度</text>
+
+        <!-- Cell 2: Adverse -->
+        <rect x="570" y="90" width="370" height="190" fill="#FCF1EF" stroke="#B83524" stroke-width="3" rx="4" />
+        <text x="590" y="135" fill="#B83524" font-size="32" font-weight="700">否定意見 (Adverse)</text>
+        <text x="590" y="175" fill="#2E4A66" font-size="28">「未能真實而公平反映財務狀況」</text>
+        <text x="590" y="215" fill="#2E4A66" font-size="28">成因：整體帳目虛假、嚴重失真</text>
+        <text x="590" y="255" fill="#B83524" font-size="28" font-weight="700">後果：銀行極高機率拒貸或封戶！</text>
+
+        <!-- Left Row 2 Header -->
+        <rect x="10" y="300" width="150" height="190" fill="#0B2545" rx="4" />
+        <text x="85" y="365" fill="#FFFFFF" font-size="30" font-weight="700" text-anchor="middle">無法獲取</text>
+        <text x="85" y="405" fill="#FFFFFF" font-size="30" font-weight="700" text-anchor="middle">充分審計憑證</text>
+        <text x="85" y="445" fill="#C7D1DE" font-size="28" text-anchor="middle">Limitation</text>
+
+        <!-- Cell 3: Qualified (Scope) -->
+        <rect x="180" y="300" width="370" height="190" fill="#FFF8EE" stroke="#B76E00" stroke-width="2" rx="4" />
+        <text x="200" y="345" fill="#B76E00" font-size="32" font-weight="700">保留意見 (Qualified)</text>
+        <text x="200" y="385" fill="#2E4A66" font-size="28">「除未能取得某憑證之影響外」</text>
+        <text x="200" y="425" fill="#2E4A66" font-size="28">成因：單一存貨無盤點/單筆借款無單</text>
+        <text x="200" y="465" fill="#2E4A66" font-size="28">影響：局限於個別科目，可被質詢</text>
+
+        <!-- Cell 4: Disclaimer -->
+        <rect x="570" y="300" width="370" height="190" fill="#FCF1EF" stroke="#B83524" stroke-width="3" rx="4" />
+        <text x="590" y="345" fill="#B83524" font-size="32" font-weight="700">無法表示意見 (Disclaimer)</text>
+        <text x="590" y="385" fill="#2E4A66" font-size="28">「無法取得足夠憑證形成意見」</text>
+        <text x="590" y="425" fill="#2E4A66" font-size="28">成因：無帳簿、無銀行單、持續經營存疑</text>
+        <text x="590" y="465" fill="#B83524" font-size="28" font-weight="700">後果：稅局必查 (DIPN 11) + 銀行凍結</text>
+      </svg>
+    </div>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>意見類型</th>
+          <th>審計師報告用語</th>
+          <th>稅局 (IRD) 反應</th>
+          <th>銀行 (KYC) 影響</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="badge badge-clean">無保留意見</span><br>Unmodified</td>
+          <td>真實而公平地反映（True and fair view），完全合規</td>
+          <td>正常評稅，符合標準流程</td>
+          <td>綠燈通行，順利通過年審及貸款</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-warn">保留意見</span><br>Qualified</td>
+          <td>「除……影響之外」，局限於個別資產或科目缺乏證明</td>
+          <td>可能發信質詢，要求補充資料或調增利潤</td>
+          <td>黃燈警告，要求解釋，可能調低信用額</td>
+        </tr>
+        <tr class="highlight">
+          <td><span class="badge badge-danger">否定意見</span><br>Adverse</td>
+          <td>未能真實反映，帳目整體出現重大且廣泛歪曲</td>
+          <td>極度懷疑帳目真實性，發出估稅並啟動查帳</td>
+          <td>紅燈警戒，隨時中止貸款授信要求提前還款</td>
+        </tr>
+        <tr class="highlight">
+          <td><span class="badge badge-danger">無法表示意見</span><br>Disclaimer</td>
+          <td>核數師無法取得憑證，不對報表發表審計意見</td>
+          <td><strong>直接觸發 DIPN 11 實地審核與深度調查</strong></td>
+          <td>極高風險！多數直接暫停網銀或直接封戶</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout-rule">
+      <strong>稅局官方警號（DIPN 11 第30段）：</strong>稅務局在《實地審核及調查》指引中明確列出，凡核數師報告對公司帳表<strong>持極度保留意見（或無法表示意見）</strong>，即屬稅務局反避稅科「優先開案調查（Field Audit）」嘅法定觸發指標！
+    </div>
+  </section>
+
+  <!-- Section 3: 5 Common Audit Adjustments -->
+  <section>
+    <div class="sec-head">
+      <h2>中小企最常遇到嘅 5 大審計調整</h2>
+      <span class="sec-kicker">核數調帳剖析</span>
+    </div>
+
+    <div class="note-block">
+      <div class="note-title">1. 董事往來帳（Director's Current Account）——公私不分</div>
+      <div class="note-text">
+        <strong>常見情況：</strong>老闆經常用私人戶口幫公司找數，或直接喺公司戶口提款買私人生活物品。<br>
+        <strong>審計調整：</strong>核數師會嚴格分類為「董事貸款 / 往來帳」。若公司借錢畀董事，可能觸發《公司條例》第500條限制及潛在披露規定；若長期無利息或無還款協議，可能引來稅局質疑私人開支入帳避稅。
+      </div>
+    </div>
+
+    <div class="note-block">
+      <div class="note-title">2. 跨年度收入截止（Revenue Cut-Off Adjustment）</div>
+      <div class="note-text">
+        <strong>常見情況：</strong>3月31日年結前出咗 Invoice 畀客，但貨品 4月先出倉或服務 4月先提供；或者客戶已預付訂金直接入咗營業額。<br>
+        <strong>審計調整：</strong>根據會計準則（HKFRS 15 / SME-FRS），未履約部分必須由「營業額」調出，轉入「合約負債 / 預收貨款（Contract Liabilities）」，避免誇大當期利潤。
+      </div>
+    </div>
+
+    <div class="note-block">
+      <div class="note-title">3. 應計費用與預付費用分攤（Accruals & Prepayments）</div>
+      <div class="note-text">
+        <strong>常見情況：</strong>年結前一個月之員工雙糧、花紅、強積金、水電租金未出單；或一次過預繳咗未來 12 個月之保險、雲端軟件年費。<br>
+        <strong>審計調整：</strong>計提「應計未付費用（Accrued Expenses）」以反映完整成本（減少利潤）；將跨年之保險分攤至「預付款項（Prepayments）」，不能全部喺當年扣減。
+      </div>
+    </div>
+
+    <div class="note-block">
+      <div class="note-title">4. 固定資產資本化與折舊（Fixed Assets Capitalization）</div>
+      <div class="note-text">
+        <strong>常見情況：</strong>公司買入 HK$50,000 電腦伺服器或裝修辦公室，老闆直接當成「雜項開支（Office Expense）」扣減。<br>
+        <strong>審計調整：</strong>金額重大且具長期效益之資產必須入資產負債表（Capitalize），並逐年提列折舊（Depreciation）。會計折舊在稅務上不獲扣稅，需由稅務代表轉化為稅務免稅額（Depreciation Allowances）。
+      </div>
+    </div>
+
+    <div class="note-block">
+      <div class="note-title">5. 存貨跌價與呆壞帳撥備（Inventory & Bad Debts Provision）</div>
+      <div class="note-text">
+        <strong>常見情況：</strong>貨倉積壓大量過期、停產死貨依然按原價入帳；有客戶拖欠貨款超過 1 年聯絡唔到，依然掛喺應收帳（AR）。<br>
+        <strong>審計調整：</strong>核數師會要求存貨按「成本與可變現淨值孰低（Lower of Cost and NRV）」提撥跌價撥備；對收回機會渺茫之帳款提撥「壞帳撥備（Provision for Bad Debts）」。
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: 4 Major Pitfalls -->
+  <section>
+    <div class="sec-head">
+      <h2>老闆必睇：審計與報稅 4 大踩坑誤區</h2>
+      <span class="sec-kicker">法例紅線</span>
+    </div>
+
+    <div class="note-block">
+      <div class="note-title">誤區一：以為「零營業額 / 無賺錢」就唔使做審計？</div>
+      <div class="note-text">
+        <strong>法律真相：</strong>《公司條例》規定有限公司每年必須進行法定審計，並無「零收入豁免」！只要你冇向公司註冊處正式申請成為<strong>「休止活動公司（Dormant Company）」</strong>，就算一年入面一單生意都冇做，依然必須出具經審計財務報表。
+      </div>
+    </div>
+
+    <div class="note-block">
+      <div class="note-title">誤區二：以為營業額低於 HK$200 萬唔使做 Audit？</div>
+      <div class="note-text">
+        <strong>法律真相：</strong>稅務局規定「小型法團」（總入息不超過 HK$2,000,000）在向稅局遞交 BIR51 時<strong>「毋須隨表附上審計報告」</strong>。但法例明確要求：<strong>審計報告必須在簽署報稅表之前已經完成並妥善簽署！</strong>稅局隨時可以要求你喺指定期限內交出，若簽表時根本未做審計，等同向稅局作出虛假申報。
+      </div>
+    </div>
+
+    <div class="note-block">
+      <div class="note-title">誤區三：向核數師隱瞞單據或提供虛假陳述</div>
+      <div class="note-text">
+        <strong>法律真相：</strong>根據《公司條例》第412條，核數師有法定權力索取公司一切帳冊及解釋。若任何高級人員（包括董事）明知或罔顧後果向核數師作出<strong>誤導、虛假或欺騙性陳述</strong>，即屬嚴重刑事罪行（第413條），最高可處監禁 2 年及罰款 HK$150,000！
+      </div>
+    </div>
+
+    <div class="note-block">
+      <div class="note-title">誤區四：拖到最後一刻先理帳，導致報稅過期罰款兼估稅</div>
+      <div class="note-text">
+        <strong>法律真相：</strong>法定審計需要出具銀行詢證函、查核單據、覆核稅務計算，一般最快亦需 3–6 個星期。若拖到報稅截止日前幾日先搵核數師，極易導致<strong>逾期提交 BIR51</strong>，面臨稅局傳票罰款（HK$10,000 兼可被加徵 3 倍稅款）及懲罰性估稅（Estimated Assessment）！
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Preparation Checklist -->
+  <section>
+    <div class="sec-head">
+      <h2>審計前必備：高效理帳清單（PBC List）</h2>
+      <span class="sec-kicker">必備清單</span>
+    </div>
+
+    <div class="callout-green">
+      <strong>年結後提早準備以下 4 大範疇單據，審計費用更抵、過關更快：</strong>
+      <ul style="margin-top:14px;margin-left:36px;line-height:1.6;">
+        <li><strong>銀行類：</strong>全年度 12 個月商業銀行月結單、定期存單、年結日銀行對帳表（Bank Reconciliation）。</li>
+        <li><strong>銷售與採購：</strong>全年度銷售發票、送貨單、採購發票、供應商對帳單、重大業務合約。</li>
+        <li><strong>薪酬與強積金：</strong>全年薪酬表（Payroll Summary）、強積金每月付款結算書、已提交之僱主報稅表（IR56B）。</li>
+        <li><strong>資產與行政：</strong>租約協議、租金按金收據、固定資產採購發票、商業登記證（BR）、公司章程、周年申報表（NAR1）及董事決議案。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p><strong>資料核實與法例來源（2026-12-31）：</strong></p>
+    <p>1. 香港公司註冊處《公司條例》（第622章）第9部「帳目及審計」第379、396、412、429條（<a href="https://www.cr.gov.hk" target="_blank" rel="noopener">cr.gov.hk</a>）</p>
+    <p>2. 香港稅務局《稅務條例》（第112章）第51條及《稅務條例釋義及執行指引第11號（DIPN 11）》（<a href="https://www.ird.gov.hk" target="_blank" rel="noopener">ird.gov.hk</a>）</p>
+    <p>3. 香港會計及財務匯報局（AFRC）及香港會計師公會《香港審計準則》（HKSA 700 / 705 / 570）（<a href="https://www.afrc.org.hk" target="_blank" rel="noopener">afrc.org.hk</a>）</p>
+    <p style="margin-top:14px;font-size:28px;color:#2E4A66;">免責聲明：本資訊圖專為香港有限公司實務學習編製，並非法律、審計或稅務專業意見。各類企業法定審計業務必須委任香港執業會計師事務所（CPA Practising）依法獨立辦理。</p>
+  </footer>
+
+</div>
+</body>
+</html>

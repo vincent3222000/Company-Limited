@@ -11,7 +11,7 @@
     "進階與結束業務"
   ],
   "rotationState": {
-    "lastCategoryIndex": 1
+    "lastCategoryIndex": 2
   },
   "topics": [
     {
@@ -62,6 +62,23 @@
       ],
       "date": "2026-12-31",
       "readTime": "4 分鐘"
+    },
+    {
+      "id": "04",
+      "title": "法定審計（Audit）全流程速查：審計意見類型、常見調帳與合規防坑",
+      "slug": "hk-statutory-audit",
+      "path": "topics/04-hk-statutory-audit.html",
+      "category": "稅務與審計",
+      "summary": "拆解香港法定審計5大流程、HKSA 705 四大審計意見（無保留/保留/否定/無法表示）、中小企常見5大調帳項目，以及稅局DIPN 11查帳防坑實務。",
+      "tags": [
+        "法定審計",
+        "審計意見",
+        "HKSA705",
+        "審計調整",
+        "DIPN11"
+      ],
+      "date": "2026-12-31",
+      "readTime": "4 分鐘"
     }
   ],
   "backlog": {
@@ -77,7 +94,6 @@
       "休止活動公司（Dormant Company）申請條件、利弊與保留成本"
     ],
     "稅務與審計": [
-      "法定審計（Audit）流程、無保留／保留意見同常見審計調整",
       "離岸利潤豁免（Offshore Claim）條件、實務證據清單與風險",
       "薪俸稅與董事袍金規劃（免稅額、扣除項目、與利得稅配合）",
       "僱主報稅表（IR56B / IR56E / IR56F / IR56G）申報時間同常見錯誤",

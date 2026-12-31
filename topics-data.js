@@ -12,7 +12,7 @@ window.HK_TOPICS_DATA = {
     "進階與結束業務"
   ],
   "rotationState": {
-    "lastCategoryIndex": 1
+    "lastCategoryIndex": 2
   },
   "topics": [
     {
@@ -63,15 +63,32 @@ window.HK_TOPICS_DATA = {
       ],
       "date": "2026-12-31",
       "readTime": "4 分鐘"
+    },
+    {
+      "id": "04",
+      "title": "法定審計（Audit）全流程速查：審計意見類型、常見調帳與合規防坑",
+      "slug": "hk-statutory-audit",
+      "path": "topics/04-hk-statutory-audit.html",
+      "category": "稅務與審計",
+      "summary": "拆解香港法定審計5大流程、HKSA 705 四大審計意見（無保留/保留/否定/無法表示）、中小企常見5大調帳項目，以及稅局DIPN 11查帳防坑實務。",
+      "tags": [
+        "法定審計",
+        "審計意見",
+        "HKSA705",
+        "審計調整",
+        "DIPN11"
+      ],
+      "date": "2026-12-31",
+      "readTime": "4 分鐘"
     }
   ],
   "backlogCounts": {
     "註冊與架構": 4,
     "合規與申報": 3,
-    "稅務與審計": 6,
+    "稅務與審計": 5,
     "銀行、財務與現金流": 3,
     "僱員、合約與勞資": 3,
     "進階與結束業務": 3
   },
-  "updatedAt": "2026-12-31 11:03 HKT"
+  "updatedAt": "2026-12-31 12:03 HKT"
 };
